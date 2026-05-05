@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
-import { loadSettings, saveSettings, AppSettings, ModuleId, DEFAULT_SETTINGS } from "@/lib/settings";
+import { loadSettings, saveSettings, AppSettings, ModuleId } from "@/lib/settings";
 import { putFile, deleteFile, getFile } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
