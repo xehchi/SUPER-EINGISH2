@@ -270,9 +270,6 @@ function Stage4({ settings, config, onNext, onBack }: any) {
       </div>
       <div className="relative max-w-3xl mx-auto">
         <div className="grid grid-cols-3 gap-4 items-center">
-          {[0, 1].map((idx) => (
-            <textarea key={idx} value={ideas[idx]} onChange={(e) => { const n = [...ideas]; n[idx] = e.target.value; setIdeas(n); }} onBlur={() => onBlur(idx)} placeholder="רעיון..." className="p-3 rounded-xl border-2 border-border bg-background min-h-[80px] focus:border-primary outline-none transition-colors" aria-label={`רעיון ${idx + 1}`} />
-          ).slice(0, 1)}
           <textarea value={ideas[0]} onChange={(e) => { const n = [...ideas]; n[0] = e.target.value; setIdeas(n); }} onBlur={() => onBlur(0)} placeholder="רעיון..." className="p-3 rounded-xl border-2 border-border bg-background min-h-[80px] focus:border-primary outline-none transition-colors" />
           <div className="text-center p-6 rounded-2xl bg-gradient-primary text-primary-foreground shadow-elegant font-bold text-lg md:text-xl min-h-[120px] flex items-center justify-center" dir="ltr">{current}</div>
           <textarea value={ideas[1]} onChange={(e) => { const n = [...ideas]; n[1] = e.target.value; setIdeas(n); }} onBlur={() => onBlur(1)} placeholder="רעיון..." className="p-3 rounded-xl border-2 border-border bg-background min-h-[80px] focus:border-primary outline-none transition-colors" />
