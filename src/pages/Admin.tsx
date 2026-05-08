@@ -104,11 +104,39 @@ export default function Admin() {
                 </div>
               ))}
             </Section>
+            <Section title="צלילים ומשחקים">
+              <div className="flex items-center gap-3 py-2">
+                <Switch checked={s.soundsEnabled} onCheckedChange={(v) => update({ soundsEnabled: v })} />
+                <span>הפעל אפקטים קוליים בתרגילים</span>
+              </div>
+              <div className="flex items-center gap-3 py-2">
+                <Switch checked={s.games.enabled} onCheckedChange={(v) => update({ games: { ...s.games, enabled: v } })} />
+                <span>הפעל את משחקי הבונוס (Module G)</span>
+              </div>
+              <Label className="mt-3 block">מספר חיים במשחק הבלונים</Label>
+              <Input type="number" min={1} max={10} value={s.games.livesStart} onChange={(e) => update({ games: { ...s.games, livesStart: Math.max(1, +e.target.value || 3) } })} className="my-2 max-w-[120px]" />
+              <Label className="mt-3 block">מילות קישור (en=he, שורה לכל זוג)</Label>
+              <Textarea
+                rows={8}
+                value={s.games.linkingPairs.map((p) => `${p.en}=${p.he}`).join("\n")}
+                onChange={(e) => {
+                  const pairs = e.target.value.split("\n").map((l) => l.split("=")).filter((p) => p.length === 2 && p[0].trim() && p[1].trim()).map(([en, he]) => ({ en: en.trim(), he: he.trim() }));
+                  update({ games: { ...s.games, linkingPairs: pairs } });
+                }}
+              />
+              <Label className="mt-3 block">פסקאות לפאזל (JSON)</Label>
+              <Textarea
+                rows={8}
+                value={JSON.stringify(s.games.puzzles, null, 2)}
+                onChange={(e) => { try { update({ games: { ...s.games, puzzles: JSON.parse(e.target.value) } }); } catch {} }}
+              />
+            </Section>
           </TabsContent>
 
           <TabsContent value="about">
-            <Section title="עמוד About">
-              <Textarea value={s.aboutContent} onChange={(e) => update({ aboutContent: e.target.value })} rows={10} />
+            <Section title="עמוד About (תומך Markdown)">
+              <p className="text-xs text-muted-foreground mb-2">ניתן להשתמש בכותרות (#), הדגשה (**), רשימות (-) וקישורים [טקסט](url).</p>
+              <Textarea value={s.aboutContent} onChange={(e) => update({ aboutContent: e.target.value })} rows={14} className="font-mono text-sm" />
             </Section>
           </TabsContent>
 

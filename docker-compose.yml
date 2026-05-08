@@ -2,5 +2,11 @@ services:
   super-english:
     build: .
     ports:
-      - "8080:80"
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - DATA_DIR=/app/data
     restart: unless-stopped
