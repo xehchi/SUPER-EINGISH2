@@ -247,7 +247,7 @@ function ModuleEditor({ id, mod, onChange }: any) {
 
 function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: string; label: string }) {
   const [exists, setExists] = useState(false);
-  useEffect(() => { getFile(fileKey).then((d) => setExists(!!d)); }, [fileKey]);
+  useEffect(() => { apiGetFile(fileKey).then((d) => setExists(!!d)); }, [fileKey]);
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
       <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition">
@@ -255,7 +255,7 @@ function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: str
         <input type="file" accept={accept} className="hidden" onChange={async (e) => {
           const f = e.target.files?.[0]; if (!f) return;
           const buf = await f.arrayBuffer();
-          await putFile(fileKey, buf);
+          await apiPutFile(fileKey, buf);
           setExists(true);
           toast.success("הקובץ הועלה");
         }} />
@@ -263,7 +263,7 @@ function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: str
       {exists && (
         <div className="flex items-center gap-2 text-sm">
           <FileCheck className="w-4 h-4 text-primary" /> קובץ קיים
-          <Button variant="ghost" size="sm" onClick={async () => { await deleteFile(fileKey); setExists(false); toast.success("נמחק"); }}>
+          <Button variant="ghost" size="sm" onClick={async () => { await apiDeleteFile(fileKey); setExists(false); toast.success("נמחק"); }}>
             <Trash2 className="w-4 h-4" />
           </Button>
         </div>
