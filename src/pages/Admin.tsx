@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { loadSettings, saveSettings, AppSettings, ModuleId } from "@/lib/settings";
-import { putFile, deleteFile, getFile } from "@/lib/storage";
+import { apiPutFile, apiGetFile, apiDeleteFile } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
