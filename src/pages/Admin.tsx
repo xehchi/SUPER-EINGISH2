@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { loadSettings, saveSettings, AppSettings, ModuleId } from "@/lib/settings";
-import { putFile, deleteFile, getFile } from "@/lib/storage";
+import { apiPutFile, apiGetFile, apiDeleteFile } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -103,11 +104,39 @@ export default function Admin() {
                 </div>
               ))}
             </Section>
+            <Section title="צלילים ומשחקים">
+              <div className="flex items-center gap-3 py-2">
+                <Switch checked={s.soundsEnabled} onCheckedChange={(v) => update({ soundsEnabled: v })} />
+                <span>הפעל אפקטים קוליים בתרגילים</span>
+              </div>
+              <div className="flex items-center gap-3 py-2">
+                <Switch checked={s.games.enabled} onCheckedChange={(v) => update({ games: { ...s.games, enabled: v } })} />
+                <span>הפעל את משחקי הבונוס (Module G)</span>
+              </div>
+              <Label className="mt-3 block">מספר חיים במשחק הבלונים</Label>
+              <Input type="number" min={1} max={10} value={s.games.livesStart} onChange={(e) => update({ games: { ...s.games, livesStart: Math.max(1, +e.target.value || 3) } })} className="my-2 max-w-[120px]" />
+              <Label className="mt-3 block">מילות קישור (en=he, שורה לכל זוג)</Label>
+              <Textarea
+                rows={8}
+                value={s.games.linkingPairs.map((p) => `${p.en}=${p.he}`).join("\n")}
+                onChange={(e) => {
+                  const pairs = e.target.value.split("\n").map((l) => l.split("=")).filter((p) => p.length === 2 && p[0].trim() && p[1].trim()).map(([en, he]) => ({ en: en.trim(), he: he.trim() }));
+                  update({ games: { ...s.games, linkingPairs: pairs } });
+                }}
+              />
+              <Label className="mt-3 block">פסקאות לפאזל (JSON)</Label>
+              <Textarea
+                rows={8}
+                value={JSON.stringify(s.games.puzzles, null, 2)}
+                onChange={(e) => { try { update({ games: { ...s.games, puzzles: JSON.parse(e.target.value) } }); } catch {} }}
+              />
+            </Section>
           </TabsContent>
 
           <TabsContent value="about">
-            <Section title="עמוד About">
-              <Textarea value={s.aboutContent} onChange={(e) => update({ aboutContent: e.target.value })} rows={10} />
+            <Section title="עמוד About (תומך Markdown)">
+              <p className="text-xs text-muted-foreground mb-2">ניתן להשתמש בכותרות (#), הדגשה (**), רשימות (-) וקישורים [טקסט](url).</p>
+              <Textarea value={s.aboutContent} onChange={(e) => update({ aboutContent: e.target.value })} rows={14} className="font-mono text-sm" />
             </Section>
           </TabsContent>
 
@@ -246,7 +275,7 @@ function ModuleEditor({ id, mod, onChange }: any) {
 
 function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: string; label: string }) {
   const [exists, setExists] = useState(false);
-  useEffect(() => { getFile(fileKey).then((d) => setExists(!!d)); }, [fileKey]);
+  useEffect(() => { apiGetFile(fileKey).then((d) => setExists(!!d)); }, [fileKey]);
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
       <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition">
@@ -254,7 +283,7 @@ function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: str
         <input type="file" accept={accept} className="hidden" onChange={async (e) => {
           const f = e.target.files?.[0]; if (!f) return;
           const buf = await f.arrayBuffer();
-          await putFile(fileKey, buf);
+          await apiPutFile(fileKey, buf);
           setExists(true);
           toast.success("הקובץ הועלה");
         }} />
@@ -262,7 +291,7 @@ function FileUploader({ fileKey, accept, label }: { fileKey: string; accept: str
       {exists && (
         <div className="flex items-center gap-2 text-sm">
           <FileCheck className="w-4 h-4 text-primary" /> קובץ קיים
-          <Button variant="ghost" size="sm" onClick={async () => { await deleteFile(fileKey); setExists(false); toast.success("נמחק"); }}>
+          <Button variant="ghost" size="sm" onClick={async () => { await apiDeleteFile(fileKey); setExists(false); toast.success("נמחק"); }}>
             <Trash2 className="w-4 h-4" />
           </Button>
         </div>
