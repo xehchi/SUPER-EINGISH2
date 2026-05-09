@@ -12,18 +12,36 @@ const API_BASE = (() => {
 })();
 
 let backendOk: boolean | null = null;
+let lastPing = 0;
 async function pingBackend(): Promise<boolean> {
-  if (backendOk !== null) return backendOk;
+  const now = Date.now();
+  if (backendOk !== null && now - lastPing < 15000) return backendOk;
+  lastPing = now;
   try {
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 800);
+    const t = setTimeout(() => ctl.abort(), 1200);
     const r = await fetch(`${API_BASE}/api/settings`, { signal: ctl.signal });
     clearTimeout(t);
-    backendOk = r.ok || r.status === 404 || r.status === 200;
-  } catch {
-    backendOk = false;
-  }
+    backendOk = r.ok || r.status === 404;
+  } catch { backendOk = false; }
   return backendOk;
+}
+
+export async function apiResetPassword(): Promise<boolean> {
+  if (!(await pingBackend())) {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) {
+        const s = JSON.parse(raw); s.adminPassword = "1234";
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+      }
+    } catch {}
+    return true;
+  }
+  try {
+    const r = await fetch(`${API_BASE}/api/reset-password`, { method: "POST" });
+    return r.ok;
+  } catch { return false; }
 }
 
 const SETTINGS_KEY = "super_english_settings_v1";
