@@ -40,6 +40,19 @@ app.put("/api/settings", (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// Reset admin password to "1234" — does not require auth (works even if password is lost).
+app.post("/api/reset-password", (_req, res) => {
+  try {
+    let s = {};
+    if (fs.existsSync(SETTINGS_FILE)) {
+      try { s = JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8")); } catch {}
+    }
+    s.adminPassword = "1234";
+    fs.writeFileSync(SETTINGS_FILE, JSON.stringify(s, null, 2), "utf8");
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 // ----- Binary files (PDFs / Excel) -----
 app.get("/api/files/:key", (req, res) => {
   if (!safeKey(req.params.key)) return res.status(400).end();
