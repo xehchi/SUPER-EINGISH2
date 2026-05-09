@@ -12,6 +12,24 @@ export interface PuzzleParagraph {
   acceptableAnswers: string[]; // case-insensitive substring matches
 }
 
+export interface OpenQuestion {
+  enabled: boolean;
+  type: "open" | "mcq";
+  question: string;
+  acceptableAnswers: string[]; // for open
+  options: string[];           // for mcq
+  correctIndex: number;        // for mcq
+}
+
+export interface ModuleGames {
+  enabled: boolean;
+  livesStart: number;
+  durationSec: number;       // total game time
+  wordsCount: number;        // how many words in a balloons round
+  linkingPairs: { en: string; he: string }[];
+  puzzles: PuzzleParagraph[];
+}
+
 export interface ModuleConfig {
   id: ModuleId;
   enabled: boolean;
@@ -19,9 +37,10 @@ export interface ModuleConfig {
   openingButtonText: string;
   indexTitle: string;
   stage4: { buttonLabel: string; translation: string };
-  stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[] };
+  stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[]; openQuestion: OpenQuestion };
   stage6: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
   stage7: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
+  games: ModuleGames;
   pdfKey?: string;
   sentencesXlsxKey?: string;
 }
@@ -29,9 +48,7 @@ export interface ModuleConfig {
 export interface GamesConfig {
   enabled: boolean;
   livesStart: number;
-  // Linking-words pairs: english -> hebrew
   linkingPairs: { en: string; he: string }[];
-  // Puzzle paragraphs
   puzzles: PuzzleParagraph[];
 }
 
@@ -60,6 +77,14 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
     translation: "תאריכים, שמות ומספרים",
     bodyText: "On Monday, March 5th, 2023, Sarah Cohen and David Levi traveled from Tel Aviv to Jerusalem. They met 12 students at the Hebrew University and gave 3 lectures about climate change. The event was organized by Professor Miller in November.",
     wordsToHighlight: ["Monday", "March", "Sarah", "David", "Tel Aviv", "Jerusalem", "12", "3", "Miller", "November"],
+    openQuestion: {
+      enabled: true,
+      type: "open",
+      question: "Where did Sarah and David travel to?",
+      acceptableAnswers: ["Jerusalem", "to Jerusalem", "from tel aviv to jerusalem"],
+      options: ["Jerusalem", "Tel Aviv", "Haifa", "Eilat"],
+      correctIndex: 0,
+    },
   },
   stage6: {
     buttonLabel: "first and last stanzas",
@@ -77,6 +102,30 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
     questions: [
       { question: "What is the text mainly about?", options: ["Music", "Recycling and sustainability", "Sports", "Cooking"], correctIndex: 1 },
       { question: "Who is mentioned as having a key role?", options: ["Doctors", "Schools", "Athletes", "Chefs"], correctIndex: 1 },
+    ],
+  },
+  games: {
+    enabled: true,
+    livesStart: 3,
+    durationSec: 90,
+    wordsCount: 6,
+    linkingPairs: [
+      { en: "Because", he: "בגלל" },
+      { en: "So that", he: "כדי ש" },
+      { en: "So", he: "אז" },
+      { en: "Therefore", he: "לכן" },
+      { en: "Although", he: "למרות ש" },
+      { en: "However", he: "אולם" },
+      { en: "But", he: "אבל" },
+      { en: "As a result", he: "כתוצאה מכך" },
+    ],
+    puzzles: [
+      {
+        id: "p1",
+        body: "In her second study, Dr. Berger found that people who daydream find more creative solutions to problems. As a result, several companies decided to give their employees a break from work during the day.",
+        question: "Daydreaming helps the brain think of new ideas, therefore, _______",
+        acceptableAnswers: ["companies decided to give their employees a break", "give employees a break", "break from work"],
+      },
     ],
   },
 });

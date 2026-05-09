@@ -1,12 +1,13 @@
 // Puzzle game: complete the sentence to reveal pieces of a puzzle.
 // 8 pieces total, distributed across the configured paragraphs.
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { loadSettings, loadProgress, saveProgress } from "@/lib/settings";
 import { playCorrect, playWrong, playWin } from "@/lib/sounds";
 import { fireConfetti, bigConfetti, pickRandom } from "@/lib/feedback";
+import { isAnswerCloseEnough } from "@/lib/fuzzy";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Trophy } from "lucide-react";
 
@@ -15,7 +16,9 @@ const TOTAL_PIECES = 8;
 export default function PuzzleGame() {
   const settings = loadSettings();
   const navigate = useNavigate();
-  const puzzles = settings.games.puzzles;
+  const { id } = useParams<{ id: string }>();
+  const moduleId = ((id?.toUpperCase() as any) || "G");
+  const puzzles = settings.modules[moduleId as "A"]?.games?.puzzles || settings.modules.G.games.puzzles;
   const [idx, setIdx] = useState(0);
   const [answer, setAnswer] = useState("");
   const [pieces, setPieces] = useState<number[]>([]);
@@ -32,9 +35,9 @@ export default function PuzzleGame() {
 
   const submit = () => {
     if (!current) return;
-    const a = answer.trim().toLowerCase();
-    const ok = current.acceptableAnswers.some((x) => a.includes(x.toLowerCase().trim()) || x.toLowerCase().includes(a));
-    if (ok && a.length > 2) {
+    const ok = isAnswerCloseEnough(answer, current.acceptableAnswers);
+    const a = answer.trim();
+    if (ok && a.length > 1) {
       playCorrect(); fireConfetti();
       const award = piecesPerPuzzle[idx];
       const next = [...pieces];
@@ -45,7 +48,7 @@ export default function PuzzleGame() {
         setFeedback(null);
         if (idx + 1 >= puzzles.length || next.length >= TOTAL_PIECES) {
           setOver(true); bigConfetti(); playWin();
-          const all = loadProgress(); all.G.game2Done = true; saveProgress(all);
+          const all = loadProgress(); (all as any)[moduleId] && ((all as any)[moduleId].game2Done = true); saveProgress(all);
         } else {
           setIdx(idx + 1); setAnswer("");
         }
@@ -65,7 +68,7 @@ export default function PuzzleGame() {
       <main id="main" className="container mx-auto px-4 py-8 flex-1">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-3xl font-extrabold text-foreground">Puzzle Challenge</h1>
-          <Button onClick={() => navigate("/games")} variant="outline" size="sm" className="gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
+          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
         </div>
 
         {!over ? (
@@ -113,7 +116,7 @@ export default function PuzzleGame() {
             <p className="text-muted-foreground mb-6">השלמת את הפאזל בהצלחה</p>
             <div className="flex gap-3 justify-center flex-wrap">
               <Button onClick={restart} className="rounded-full">שחק שוב</Button>
-              <Button onClick={() => navigate("/games")} variant="outline" className="rounded-full">חזרה למשחקים</Button>
+              <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">חזרה למשחקים</Button>
             </div>
           </div>
         )}

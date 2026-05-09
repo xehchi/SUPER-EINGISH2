@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -14,16 +14,20 @@ import BalloonsGame from "./pages/games/BalloonsGame";
 import PuzzleGame from "./pages/games/PuzzleGame";
 import NotFound from "./pages/NotFound.tsx";
 import { initSettings } from "./lib/settings";
+import BootSplash from "./components/BootSplash";
 
 const queryClient = new QueryClient();
 
 const App = () => {
-  useEffect(() => { initSettings(); }, []);
+  const [ready, setReady] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
+  useEffect(() => { initSettings().finally(() => setReady(true)); }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        {(!ready || !splashDone) && <BootSplash onDone={() => setSplashDone(true)} />}
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -31,6 +35,10 @@ const App = () => {
             <Route path="/recommends" element={<Recommends />} />
             <Route path="/module/:id" element={<ModulePage />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/module/:id/games" element={<GamesHub />} />
+            <Route path="/module/:id/games/balloons" element={<BalloonsGame />} />
+            <Route path="/module/:id/games/puzzle" element={<PuzzleGame />} />
+            {/* legacy routes */}
             <Route path="/games" element={<GamesHub />} />
             <Route path="/games/balloons" element={<BalloonsGame />} />
             <Route path="/games/puzzle" element={<PuzzleGame />} />

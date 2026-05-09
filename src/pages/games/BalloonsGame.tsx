@@ -3,8 +3,8 @@
 // a dynamic sky. Drag the basket OR click a balloon to "catch" it onto the
 // basket carrying the matching English word.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { loadSettings, loadProgress, saveProgress } from "@/lib/settings";
+import { useNavigate, useParams } from "react-router-dom";
+import { loadProgress, saveProgress, loadSettings } from "@/lib/settings";
 import { playCorrect, playWrong, playWin } from "@/lib/sounds";
 import { fireConfetti, bigConfetti, pickRandom } from "@/lib/feedback";
 import { Button } from "@/components/ui/button";
@@ -18,10 +18,16 @@ const COLORS = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"
 export default function BalloonsGame() {
   const settings = loadSettings();
   const navigate = useNavigate();
-  const pairs = settings.games.linkingPairs;
-  const [livesStart] = useState(settings.games.livesStart);
+  const { id } = useParams<{ id: string }>();
+  const moduleId = ((id?.toUpperCase() as any) || "G");
+  const games = settings.modules[moduleId as "A"]?.games || settings.modules.G.games;
+  const allPairs = games.linkingPairs;
+  const wordsCount = Math.min(games.wordsCount || 6, allPairs.length);
+  const pairs = useMemo(() => [...allPairs].sort(() => Math.random() - 0.5).slice(0, wordsCount), [moduleId]);
+  const [livesStart] = useState(games.livesStart);
   const [lives, setLives] = useState(livesStart);
   const [score, setScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(games.durationSec || 90);
   const [remainingPairs, setRemainingPairs] = useState(() => [...pairs]);
   const [currentEn, setCurrentEn] = useState<string>(() => pairs[0]?.en ?? "");
   const [balloons, setBalloons] = useState<Balloon[]>([]);
@@ -29,6 +35,17 @@ export default function BalloonsGame() {
   const [feedback, setFeedback] = useState("");
   const arenaRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(0);
+
+  // game timer
+  useEffect(() => {
+    if (over) return;
+    const t = setInterval(() => setTimeLeft((s) => {
+      if (s <= 1) { setOver("lose"); return 0; }
+      return s - 1;
+    }), 1000);
+    return () => clearInterval(t);
+  }, [over]);
+
 
   // spawn 4 balloons including the correct one
   const spawn = (correctEn: string) => {
@@ -92,7 +109,7 @@ export default function BalloonsGame() {
       if (next.length === 0) {
         setOver("win");
         bigConfetti(); playWin();
-        const all = loadProgress(); all.G.game1Done = true; saveProgress(all);
+        const all = loadProgress(); (all as any)[moduleId] && ((all as any)[moduleId].game1Done = true); saveProgress(all);
       } else {
         setCurrentEn(next[0].en);
       }
@@ -104,7 +121,7 @@ export default function BalloonsGame() {
     }
   };
 
-  const restart = () => { setLives(livesStart); setScore(0); setRemainingPairs([...pairs]); setCurrentEn(pairs[0]?.en ?? ""); setOver(null); };
+  const restart = () => { setLives(livesStart); setScore(0); setTimeLeft(games.durationSec || 90); setRemainingPairs([...pairs]); setCurrentEn(pairs[0]?.en ?? ""); setOver(null); };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -125,8 +142,9 @@ export default function BalloonsGame() {
               <Heart key={i} className={`w-5 h-5 ${i < lives ? "text-red-500 fill-red-500" : "text-gray-300"}`} />
             ))}
           </div>
+          <div className="bg-white/80 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">⏱ {timeLeft}s</div>
           <div className="bg-white/80 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">Score: {score}</div>
-          <Button onClick={() => navigate("/games")} variant="outline" size="sm" className="bg-white/80 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
+          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="bg-white/80 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
         </div>
 
         {/* Basket with current English word */}
@@ -168,7 +186,7 @@ export default function BalloonsGame() {
               <p className="text-muted-foreground mb-6">Score: {score}</p>
               <div className="flex gap-3 justify-center flex-wrap">
                 <Button onClick={restart} className="rounded-full">שחק שוב</Button>
-                <Button onClick={() => navigate("/games")} variant="outline" className="rounded-full">חזרה למשחקים</Button>
+                <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">חזרה למשחקים</Button>
               </div>
             </div>
           </div>
