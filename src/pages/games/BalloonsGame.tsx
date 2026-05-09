@@ -3,8 +3,8 @@
 // a dynamic sky. Drag the basket OR click a balloon to "catch" it onto the
 // basket carrying the matching English word.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { loadSettings, loadProgress, saveProgress } from "@/lib/settings";
+import { useNavigate, useParams } from "react-router-dom";
+import { loadProgress, saveProgress, loadSettings } from "@/lib/settings";
 import { playCorrect, playWrong, playWin } from "@/lib/sounds";
 import { fireConfetti, bigConfetti, pickRandom } from "@/lib/feedback";
 import { Button } from "@/components/ui/button";
