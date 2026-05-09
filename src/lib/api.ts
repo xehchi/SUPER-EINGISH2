@@ -11,6 +11,8 @@ const API_BASE = (() => {
   return "";
 })();
 
+const SETTINGS_KEY = "super_english_settings_v1";
+
 let backendOk: boolean | null = null;
 let lastPing = 0;
 async function pingBackend(): Promise<boolean> {
@@ -43,8 +45,6 @@ export async function apiResetPassword(): Promise<boolean> {
     return r.ok;
   } catch { return false; }
 }
-
-const SETTINGS_KEY = "super_english_settings_v1";
 
 export async function apiGetSettings(): Promise<any | null> {
   if (await pingBackend()) {
