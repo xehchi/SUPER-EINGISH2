@@ -1,12 +1,13 @@
 // Puzzle game: complete the sentence to reveal pieces of a puzzle.
 // 8 pieces total, distributed across the configured paragraphs.
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { loadSettings, loadProgress, saveProgress } from "@/lib/settings";
 import { playCorrect, playWrong, playWin } from "@/lib/sounds";
 import { fireConfetti, bigConfetti, pickRandom } from "@/lib/feedback";
+import { isAnswerCloseEnough } from "@/lib/fuzzy";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Trophy } from "lucide-react";
 
@@ -15,7 +16,9 @@ const TOTAL_PIECES = 8;
 export default function PuzzleGame() {
   const settings = loadSettings();
   const navigate = useNavigate();
-  const puzzles = settings.games.puzzles;
+  const { id } = useParams<{ id: string }>();
+  const moduleId = ((id?.toUpperCase() as any) || "G");
+  const puzzles = settings.modules[moduleId as "A"]?.games?.puzzles || settings.modules.G.games.puzzles;
   const [idx, setIdx] = useState(0);
   const [answer, setAnswer] = useState("");
   const [pieces, setPieces] = useState<number[]>([]);

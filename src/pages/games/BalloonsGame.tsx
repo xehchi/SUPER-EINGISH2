@@ -109,7 +109,7 @@ export default function BalloonsGame() {
       if (next.length === 0) {
         setOver("win");
         bigConfetti(); playWin();
-        const all = loadProgress(); all.G.game1Done = true; saveProgress(all);
+        const all = loadProgress(); (all as any)[moduleId] && ((all as any)[moduleId].game1Done = true); saveProgress(all);
       } else {
         setCurrentEn(next[0].en);
       }
@@ -121,7 +121,7 @@ export default function BalloonsGame() {
     }
   };
 
-  const restart = () => { setLives(livesStart); setScore(0); setRemainingPairs([...pairs]); setCurrentEn(pairs[0]?.en ?? ""); setOver(null); };
+  const restart = () => { setLives(livesStart); setScore(0); setTimeLeft(games.durationSec || 90); setRemainingPairs([...pairs]); setCurrentEn(pairs[0]?.en ?? ""); setOver(null); };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -142,8 +142,9 @@ export default function BalloonsGame() {
               <Heart key={i} className={`w-5 h-5 ${i < lives ? "text-red-500 fill-red-500" : "text-gray-300"}`} />
             ))}
           </div>
+          <div className="bg-white/80 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">⏱ {timeLeft}s</div>
           <div className="bg-white/80 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">Score: {score}</div>
-          <Button onClick={() => navigate("/games")} variant="outline" size="sm" className="bg-white/80 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
+          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="bg-white/80 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
         </div>
 
         {/* Basket with current English word */}
@@ -185,7 +186,7 @@ export default function BalloonsGame() {
               <p className="text-muted-foreground mb-6">Score: {score}</p>
               <div className="flex gap-3 justify-center flex-wrap">
                 <Button onClick={restart} className="rounded-full">שחק שוב</Button>
-                <Button onClick={() => navigate("/games")} variant="outline" className="rounded-full">חזרה למשחקים</Button>
+                <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">חזרה למשחקים</Button>
               </div>
             </div>
           </div>
