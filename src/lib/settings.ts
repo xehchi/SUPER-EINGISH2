@@ -12,6 +12,24 @@ export interface PuzzleParagraph {
   acceptableAnswers: string[]; // case-insensitive substring matches
 }
 
+export interface OpenQuestion {
+  enabled: boolean;
+  type: "open" | "mcq";
+  question: string;
+  acceptableAnswers: string[]; // for open
+  options: string[];           // for mcq
+  correctIndex: number;        // for mcq
+}
+
+export interface ModuleGames {
+  enabled: boolean;
+  livesStart: number;
+  durationSec: number;       // total game time
+  wordsCount: number;        // how many words in a balloons round
+  linkingPairs: { en: string; he: string }[];
+  puzzles: PuzzleParagraph[];
+}
+
 export interface ModuleConfig {
   id: ModuleId;
   enabled: boolean;
@@ -19,9 +37,10 @@ export interface ModuleConfig {
   openingButtonText: string;
   indexTitle: string;
   stage4: { buttonLabel: string; translation: string };
-  stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[] };
+  stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[]; openQuestion: OpenQuestion };
   stage6: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
   stage7: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
+  games: ModuleGames;
   pdfKey?: string;
   sentencesXlsxKey?: string;
 }
@@ -29,9 +48,7 @@ export interface ModuleConfig {
 export interface GamesConfig {
   enabled: boolean;
   livesStart: number;
-  // Linking-words pairs: english -> hebrew
   linkingPairs: { en: string; he: string }[];
-  // Puzzle paragraphs
   puzzles: PuzzleParagraph[];
 }
 
