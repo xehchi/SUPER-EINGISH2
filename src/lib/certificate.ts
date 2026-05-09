@@ -60,11 +60,30 @@ export function openCertificate(moduleId: ModuleId, progress: ModuleProgress, _s
 </div>
 </body></html>`;
   const w = window.open("", "_blank", "noopener,noreferrer,width=1200,height=900");
-  if (!w) {
-    alert("חלונות קופצים חסומים. אפשר חלונות קופצים כדי להציג את התעודה.");
+  if (w) {
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
     return;
   }
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
+  // Popup blocked → render inline fullscreen overlay using an iframe srcdoc
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px";
+  overlay.innerHTML = `
+    <div style="background:#fff;border-radius:16px;width:min(1200px,100%);height:min(900px,95vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #e5e7eb;background:#f9fafb">
+        <strong style="font-family:Rubik,system-ui">תעודת השלמה</strong>
+        <div style="display:flex;gap:8px">
+          <button id="cert-print" style="background:#16a34a;color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer">הדפס / שמור כ-PDF</button>
+          <button id="cert-close" style="background:#fff;color:#16a34a;border:2px solid #16a34a;padding:6px 16px;border-radius:999px;font-weight:700;cursor:pointer">סגור</button>
+        </div>
+      </div>
+      <iframe id="cert-frame" style="flex:1;border:0;width:100%;height:100%" srcdoc='${html.replace(/'/g, "&#39;")}'></iframe>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector("#cert-close")?.addEventListener("click", () => overlay.remove());
+  overlay.querySelector("#cert-print")?.addEventListener("click", () => {
+    const f = overlay.querySelector("#cert-frame") as HTMLIFrameElement | null;
+    f?.contentWindow?.print();
+  });
 }
