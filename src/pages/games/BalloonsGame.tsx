@@ -18,10 +18,16 @@ const COLORS = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"
 export default function BalloonsGame() {
   const settings = loadSettings();
   const navigate = useNavigate();
-  const pairs = settings.games.linkingPairs;
-  const [livesStart] = useState(settings.games.livesStart);
+  const { id } = useParams<{ id: string }>();
+  const moduleId = ((id?.toUpperCase() as any) || "G");
+  const games = settings.modules[moduleId as "A"]?.games || settings.modules.G.games;
+  const allPairs = games.linkingPairs;
+  const wordsCount = Math.min(games.wordsCount || 6, allPairs.length);
+  const pairs = useMemo(() => [...allPairs].sort(() => Math.random() - 0.5).slice(0, wordsCount), [moduleId]);
+  const [livesStart] = useState(games.livesStart);
   const [lives, setLives] = useState(livesStart);
   const [score, setScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(games.durationSec || 90);
   const [remainingPairs, setRemainingPairs] = useState(() => [...pairs]);
   const [currentEn, setCurrentEn] = useState<string>(() => pairs[0]?.en ?? "");
   const [balloons, setBalloons] = useState<Balloon[]>([]);
@@ -29,6 +35,17 @@ export default function BalloonsGame() {
   const [feedback, setFeedback] = useState("");
   const arenaRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(0);
+
+  // game timer
+  useEffect(() => {
+    if (over) return;
+    const t = setInterval(() => setTimeLeft((s) => {
+      if (s <= 1) { setOver("lose"); return 0; }
+      return s - 1;
+    }), 1000);
+    return () => clearInterval(t);
+  }, [over]);
+
 
   // spawn 4 balloons including the correct one
   const spawn = (correctEn: string) => {
