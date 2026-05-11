@@ -10,7 +10,7 @@ export default function About() {
     <div className="min-h-screen flex flex-col bg-gradient-soft">
       <Header />
       <main id="main" className="container mx-auto px-4 py-12 max-w-3xl flex-1">
-        <h1 className="text-4xl font-extrabold mb-6 text-gradient-primary">About</h1>
+        <h1 className="text-4xl font-extrabold mb-6 text-gradient-primary text-center" dir="ltr">About</h1>
         <article className="bg-card rounded-2xl p-8 shadow-soft border border-border leading-relaxed text-foreground prose prose-headings:text-foreground prose-strong:text-foreground prose-a:text-primary max-w-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{s.aboutContent}</ReactMarkdown>
         </article>

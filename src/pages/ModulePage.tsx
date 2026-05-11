@@ -126,26 +126,26 @@ function Stage2({ moduleId, onNext, onBack }: any) {
   }, [moduleId]);
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center animate-slide-up">
       <div className="w-full flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-2xl font-bold text-foreground">בגרות לדוגמה</h2>
+        <h2 className="text-2xl md:text-3xl font-extrabold text-foreground flex-1 text-center text-gradient-primary animate-float">בגרות לדוגמה</h2>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="w-full bg-muted rounded-xl overflow-hidden border border-border flex items-center justify-center" style={{ height: "65vh" }}>
+      <div className="w-full max-w-5xl mx-auto bg-gradient-to-br from-muted to-card rounded-2xl overflow-hidden border-2 border-primary/20 shadow-elegant flex items-center justify-center animate-pop-in" style={{ height: "65vh" }}>
         {error || !pdfUrl ? (
-          <div className="text-center text-muted-foreground p-6">
-            <FileX className="w-10 h-10 mx-auto mb-2 opacity-60" />
-            לא הצלחנו להציג את ה-PDF.
-            {pdfUrl && <a href={pdfUrl} target="_blank" rel="noreferrer" className="block mt-3 text-primary underline">פתח בחלון חדש</a>}
+          <div className="text-center text-muted-foreground p-6 animate-pop-in">
+            <FileX className="w-14 h-14 mx-auto mb-3 opacity-60 animate-float" />
+            <div className="font-bold text-lg mb-1">לא נמצא קובץ PDF</div>
+            <div className="text-sm">העלה קובץ בגרות בממשק הניהול ל-Module {moduleId}.</div>
           </div>
         ) : (
-          <object data={pdfUrl} type="application/pdf" className="w-full h-full">
+          <object data={pdfUrl + "#toolbar=0&navpanes=0&view=FitH"} type="application/pdf" className="w-full h-full mx-auto">
             <iframe src={pdfUrl} title="exam" className="w-full h-full" />
           </object>
         )}
       </div>
       <div className="w-full flex justify-end mt-6">
-        <Button onClick={onNext} size="lg" className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
+        <Button onClick={onNext} size="lg" className="rounded-full shadow-elegant animate-pulse-glow">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
       </div>
     </div>
   );
@@ -358,7 +358,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
         <h2 className="text-xl md:text-2xl font-bold text-center flex-1 text-foreground" dir="rtl">סימון המספרים, התאריכים והשמות בטקסט (שמות, ימים, חודשים ומקומות מתחילים באותיות גדולות)</h2>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="bg-muted rounded-xl p-6 leading-loose text-lg" dir="ltr">
+      <div className="bg-muted rounded-xl p-6 leading-loose text-lg no-copy" dir="ltr" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
         {tokens.map((tk, i) => {
           if (!tk.key) return <span key={i}>{tk.text}</span>;
           const isHi = highlighted.has(tk.key);
@@ -453,7 +453,7 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
         <BackBtn onBack={onBack} />
       </div>
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-muted rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] lg:overflow-auto" dir="ltr">{body}</div>
+        <div className="bg-muted rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] lg:overflow-auto no-copy" dir="ltr" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>{body}</div>
         <div className="space-y-4">
           {questions.map((q: any, qi: number) => (
             <div key={qi} className="bg-card border border-border rounded-xl p-5 shadow-soft hover:shadow-elegant transition-shadow">

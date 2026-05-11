@@ -74,6 +74,7 @@ export default function Admin() {
         <Tabs defaultValue="general">
           <TabsList className="flex flex-wrap h-auto">
             <TabsTrigger value="general">כללי</TabsTrigger>
+            <TabsTrigger value="theme">עיצוב</TabsTrigger>
             <TabsTrigger value="about">אודות</TabsTrigger>
             <TabsTrigger value="recommends">המלצות</TabsTrigger>
             <TabsTrigger value="files">קבצים גלובליים</TabsTrigger>
@@ -82,6 +83,36 @@ export default function Admin() {
             <TabsTrigger value="E">Module E</TabsTrigger>
             <TabsTrigger value="G">Module G</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="theme">
+            <Section title="ערכת עיצוב (משתנה מיידית בכל הדפדפנים)">
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div><Label>צבע ראשי (HSL: hue sat% light%)</Label><Input value={s.theme.primaryHsl} onChange={(e) => { const t = { ...s.theme, primaryHsl: e.target.value }; update({ theme: t }); }} placeholder="142 70% 38%" /></div>
+                <div><Label>צבע זוהר</Label><Input value={s.theme.primaryGlowHsl} onChange={(e) => update({ theme: { ...s.theme, primaryGlowHsl: e.target.value } })} placeholder="95 75% 60%" /></div>
+                <div><Label>גוון Accent</Label><Input value={s.theme.accentHsl} onChange={(e) => update({ theme: { ...s.theme, accentHsl: e.target.value } })} placeholder="95 60% 92%" /></div>
+                <div><Label>רקע</Label><Input value={s.theme.backgroundHsl} onChange={(e) => update({ theme: { ...s.theme, backgroundHsl: e.target.value } })} placeholder="0 0% 100%" /></div>
+                <div><Label>טקסט ראשי</Label><Input value={s.theme.foregroundHsl} onChange={(e) => update({ theme: { ...s.theme, foregroundHsl: e.target.value } })} placeholder="0 0% 8%" /></div>
+                <div><Label>פונט (CSS font-family)</Label><Input value={s.theme.fontFamily} onChange={(e) => update({ theme: { ...s.theme, fontFamily: e.target.value } })} /></div>
+              </div>
+              <div className="flex flex-wrap gap-6 items-center mt-4">
+                <label className="flex items-center gap-2"><Switch checked={s.theme.cloudsEnabled} onCheckedChange={(v) => update({ theme: { ...s.theme, cloudsEnabled: v } })} />רקע שמיים ועננים בדף הבית</label>
+                <label className="flex items-center gap-2"><Switch checked={s.theme.particlesEnabled} onCheckedChange={(v) => update({ theme: { ...s.theme, particlesEnabled: v } })} />חלקיקי ניצוץ</label>
+                <div>
+                  <Label>גוון השמיים</Label>
+                  <select className="border rounded-md p-2 bg-background" value={s.theme.skyVariant} onChange={(e) => update({ theme: { ...s.theme, skyVariant: e.target.value as any } })}>
+                    <option value="sunset">שקיעה (ברירת מחדל)</option>
+                    <option value="day">יום בהיר</option>
+                    <option value="soft">פסטל רך</option>
+                  </select>
+                </div>
+              </div>
+              <div className="mt-4 grid sm:grid-cols-2 gap-3">
+                <div><Label>כותרת ראשית בדף הבית</Label><Input value={s.homeTitle} onChange={(e) => update({ homeTitle: e.target.value })} /></div>
+                <div><Label>כותרת משנה בדף הבית</Label><Input value={s.homeSubtitle} onChange={(e) => update({ homeSubtitle: e.target.value })} /></div>
+              </div>
+              <div className="text-xs text-muted-foreground mt-3">השינויים מוחלים מיידית ושומרים לדיסק (תוכל לראות בדפדפנים אחרים אחרי רענון/חזרה לטאב).</div>
+            </Section>
+          </TabsContent>
 
           <TabsContent value="general">
             <Section title="הגדרות אבטחה">
@@ -176,6 +207,11 @@ function ModuleEditor({ id, mod, onChange }: any) {
 
       <Section title={`Module ${id} – קובץ בגרות (PDF)`}>
         <FileUploader fileKey={`module_${id}_pdf`} accept=".pdf" label="קובץ PDF" />
+      </Section>
+
+      <Section title={`Module ${id} – תמונת פאזל בונוס (חלקים נחשפים)`}>
+        <div className="text-xs text-muted-foreground mb-2">אם לא תועלה תמונה — תוצג ברירת המחדל (שמיים וים).</div>
+        <FileUploader fileKey={`module_${id}_puzzle_image`} accept="image/*" label="תמונה (jpg/png)" />
       </Section>
 
       <Section title={`Module ${id} – שלב 3 (אינדקס)`}>
