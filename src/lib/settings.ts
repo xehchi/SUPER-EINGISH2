@@ -1,5 +1,7 @@
 // App-wide settings - persisted via the hybrid storage layer (disk + localStorage)
 import { apiGetSettings, apiPutSettings } from "./api";
+import type { ThemeConfig } from "./theme";
+import { DEFAULT_THEME } from "./theme";
 export type ModuleId = "A" | "C" | "E" | "G";
 
 export interface Recommendation { id: string; name: string; role: string; text: string; }
@@ -64,6 +66,10 @@ export interface AppSettings {
   defaultCompliments: string[];
   soundsEnabled: boolean;
   games: GamesConfig;
+  theme: ThemeConfig;
+  puzzleImageKey?: string; // optional global override
+  homeTitle: string;
+  homeSubtitle: string;
 }
 
 const defaultModule = (id: ModuleId): ModuleConfig => ({
@@ -157,6 +163,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   ],
   defaultCompliments: ["מצוין! 🌟", "כל הכבוד!", "אתה אלוף!", "עבודה נהדרת!", "מדהים, המשך כך!", "פנטסטי!", "אחלה תשובה!"],
   soundsEnabled: true,
+  theme: DEFAULT_THEME,
+  homeTitle: "Welcome to Super English",
+  homeSubtitle: "תרגול חכם, משוב מיידי ולמידה עצמית — הכל במקום אחד, גם כשאין אינטרנט.",
   games: {
     enabled: true,
     livesStart: 3,
