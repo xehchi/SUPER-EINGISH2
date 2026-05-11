@@ -3,7 +3,7 @@ import { Heart } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border mt-auto py-4 bg-card/70 backdrop-blur">
+    <footer className="border-t border-border mt-auto py-3 bg-card/70 backdrop-blur">
       <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
         <div className="flex items-center gap-2 text-muted-foreground">
           <span>© {new Date().getFullYear()} Super English</span>

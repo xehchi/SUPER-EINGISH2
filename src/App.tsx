@@ -13,7 +13,8 @@ import GamesHub from "./pages/games/GamesHub";
 import BalloonsGame from "./pages/games/BalloonsGame";
 import PuzzleGame from "./pages/games/PuzzleGame";
 import NotFound from "./pages/NotFound.tsx";
-import { initSettings } from "./lib/settings";
+import { initSettings, loadSettings } from "./lib/settings";
+import { applyFromSettings } from "./lib/theme";
 import BootSplash from "./components/BootSplash";
 
 const queryClient = new QueryClient();
@@ -21,7 +22,20 @@ const queryClient = new QueryClient();
 const App = () => {
   const [ready, setReady] = useState(false);
   const [splashDone, setSplashDone] = useState(false);
-  useEffect(() => { initSettings().finally(() => setReady(true)); }, []);
+  useEffect(() => {
+    initSettings()
+      .then((s) => applyFromSettings(s))
+      .finally(() => setReady(true));
+    // Re-fetch settings when window regains focus → keeps multi-browser sessions in sync
+    const onFocus = async () => {
+      try {
+        const s = await initSettings();
+        applyFromSettings(s);
+      } catch {}
+    };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
