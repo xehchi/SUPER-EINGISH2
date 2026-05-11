@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { GraduationCap, Home, Info, Star, Settings as Cog } from "lucide-react";
+import { GraduationCap, Home, Info, Star } from "lucide-react";
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -22,10 +22,10 @@ export default function Header() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-md">דלג לתוכן</a>
-      <header className="sticky top-0 z-40 backdrop-blur-lg bg-background/80 border-b border-border">
+      <header className="sticky top-0 z-40 backdrop-blur-lg bg-background/70 border-b border-border">
         <div className="container mx-auto flex items-center justify-between py-3 px-4">
           <Link to="/" className="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md">
-            <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-soft group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-soft group-hover:scale-110 transition-transform animate-pulse-glow">
               <GraduationCap className="w-6 h-6 text-primary-foreground" />
             </div>
             <span className="font-extrabold text-lg tracking-tight">Super English</span>
@@ -34,7 +34,7 @@ export default function Header() {
             {link("/", "Home", Home)}
             {link("/about", "About", Info)}
             {link("/recommends", "Recommendations", Star)}
-            {link("/admin", "Admin", Cog)}
+            {/* Admin is intentionally hidden — access via /admin URL only */}
           </nav>
         </div>
       </header>
