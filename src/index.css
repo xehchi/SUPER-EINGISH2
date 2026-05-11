@@ -30,6 +30,7 @@
     --gradient-soft: linear-gradient(180deg, hsl(95 60% 97%), hsl(0 0% 100%));
     --gradient-hero: linear-gradient(135deg, hsl(142 70% 45%) 0%, hsl(95 70% 55%) 100%);
     --gradient-sky: linear-gradient(180deg, #87ceeb 0%, #b3e5fc 50%, #e0f7fa 100%);
+    --gradient-sunset: linear-gradient(180deg, hsl(218 80% 65%) 0%, hsl(28 90% 75%) 45%, hsl(340 85% 80%) 75%, hsl(40 95% 80%) 100%);
 
     --shadow-soft: 0 4px 20px -4px hsl(142 70% 38% / 0.18);
     --shadow-elegant: 0 20px 50px -20px hsl(142 70% 38% / 0.4);
@@ -48,6 +49,9 @@
   *:focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
+  /* Disable text selection on elements where copying breaks the exercise */
+  .no-copy { user-select: none; -webkit-user-select: none; -ms-user-select: none; }
+  .no-copy::selection { background: transparent; }
 }
 
 @layer utilities {
@@ -55,6 +59,7 @@
   .bg-gradient-soft { background: var(--gradient-soft); }
   .bg-gradient-hero { background: var(--gradient-hero); }
   .bg-gradient-sky { background: var(--gradient-sky); }
+  .bg-gradient-sunset { background: var(--gradient-sunset); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
@@ -65,6 +70,7 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
+  .text-balance { text-wrap: balance; }
 }
 
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
@@ -76,13 +82,27 @@
   50%{box-shadow:0 0 40px hsl(95 75% 60% / .8)}
 }
 @keyframes drift-cloud {
-  from{transform:translateX(-10vw)} to{transform:translateX(110vw)}
+  from{transform:translateX(-20vw)} to{transform:translateX(120vw)}
 }
 @keyframes shake {
   0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)}
 }
 @keyframes balloon-bob {
   0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-12px) rotate(1deg)}
+}
+@keyframes spin-slow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes wobble {
+  0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)}
+}
+@keyframes lift-off {
+  0%{transform:translate(var(--tx,0),var(--ty,0)) scale(1)}
+  20%{transform:translate(0,0) scale(1.05)}
+  100%{transform:translate(0,-120vh) scale(1)}
+}
+@keyframes reveal-zoom {
+  0%{transform:scale(.4);opacity:0}
+  60%{transform:scale(1.06);opacity:1}
+  100%{transform:scale(1);opacity:1}
 }
 
 .animate-float { animation: float 3s ease-in-out infinite; }
@@ -92,3 +112,12 @@
 .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
 .animate-shake { animation: shake .35s ease-in-out; }
 .animate-balloon-bob { animation: balloon-bob 4s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+.animate-wobble { animation: wobble 3s ease-in-out infinite; }
+.animate-reveal-zoom { animation: reveal-zoom .8s var(--transition-smooth) both; }
+
+/* Print: A4 portrait for the certificate window/iframe */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: white !important; }
+}
