@@ -1,14 +1,17 @@
 import { useEffect, useMemo } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
+import { loadSettings } from "@/lib/settings";
 
 let inited = false;
 export default function ParticleBg({ variant = "leaves" }: { variant?: "leaves" | "sparkles" | "clouds" }) {
+  const enabled = loadSettings().theme?.particlesEnabled !== false;
   useEffect(() => {
-    if (inited) return;
+    if (inited || !enabled) return;
     inited = true;
     initParticlesEngine(async (engine) => { await loadSlim(engine); });
-  }, []);
+  }, [enabled]);
+  if (!enabled) return null;
 
   const options = useMemo<any>(() => {
     if (variant === "clouds") {
