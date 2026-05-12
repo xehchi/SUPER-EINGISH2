@@ -88,27 +88,38 @@ export default function GamesHub() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-soft relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-100 via-background to-accent/30 relative overflow-hidden">
       <Header />
       <div className="absolute inset-0 -z-10"><ParticleBg variant="sparkles" /></div>
+      {/* floating decorative blobs */}
+      <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/10 blur-3xl animate-pulse-glow -z-10" />
+      <div className="absolute bottom-10 -right-20 w-80 h-80 rounded-full bg-accent/40 blur-3xl animate-pulse-glow -z-10" />
       <main className="container mx-auto px-4 py-12 flex-1">
         <div className="text-center mb-12 animate-slide-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium mb-4">
-            <Sparkles className="w-4 h-4" />Module {moduleId} — Bonus
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium mb-4 shadow-soft">
+            <Sparkles className="w-4 h-4 animate-pulse" />Module {moduleId} — Bonus
           </div>
-          <h1 className="text-5xl font-extrabold text-foreground mb-3">Bonus Games</h1>
-          <p className="text-muted-foreground">בחר משחק לתרגול נוסף</p>
+          <h1 className="text-5xl md:text-6xl font-extrabold text-foreground mb-3 bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">Bonus Games</h1>
+          <p className="text-muted-foreground text-lg">בחר משחק לתרגול נוסף ⭐</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <button onClick={() => setShowRules("balloons")} className="group bg-card border border-border rounded-3xl p-8 shadow-soft hover:shadow-elegant transition-all hover:-translate-y-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center mb-4 shadow-soft group-hover:scale-110 transition-transform"><Wind className="w-8 h-8" /></div>
-            <h3 className="text-2xl font-extrabold mb-2 text-foreground">Hot Air Balloons</h3>
-            <p className="text-muted-foreground">תרגול מילות קישור — תפוס את הבלון עם התרגום הנכון</p>
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <button onClick={() => setShowRules("balloons")} className="group relative bg-card/90 backdrop-blur border border-border rounded-3xl p-8 shadow-soft hover:shadow-elegant transition-all hover:-translate-y-2 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-sky-400/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center mb-5 shadow-elegant group-hover:scale-110 group-hover:rotate-6 transition-transform"><Wind className="w-10 h-10" /></div>
+              <h3 className="text-2xl font-extrabold mb-2 text-foreground">Hot Air Balloons</h3>
+              <p className="text-muted-foreground mb-4">תרגול מילות קישור — תפוס את הבלון עם התרגום הנכון</p>
+              <span className="inline-flex items-center gap-1 text-primary font-bold text-sm">התחל <ArrowRight className="w-4 h-4 rtl:rotate-180" /></span>
+            </div>
           </button>
-          <button onClick={() => setShowRules("puzzle")} className="group bg-card border border-border rounded-3xl p-8 shadow-soft hover:shadow-elegant transition-all hover:-translate-y-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-500 text-white flex items-center justify-center mb-4 shadow-soft group-hover:scale-110 transition-transform"><PuzzleIcon className="w-8 h-8" /></div>
-            <h3 className="text-2xl font-extrabold mb-2 text-foreground">Puzzle Challenge</h3>
-            <p className="text-muted-foreground">השלם פסקאות ואסוף חלקי פאזל</p>
+          <button onClick={() => setShowRules("puzzle")} className="group relative bg-card/90 backdrop-blur border border-border rounded-3xl p-8 shadow-soft hover:shadow-elegant transition-all hover:-translate-y-2 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-400/10 via-transparent to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-500 text-white flex items-center justify-center mb-5 shadow-elegant group-hover:scale-110 group-hover:-rotate-6 transition-transform"><PuzzleIcon className="w-10 h-10" /></div>
+              <h3 className="text-2xl font-extrabold mb-2 text-foreground">Puzzle Challenge</h3>
+              <p className="text-muted-foreground mb-4">השלם פסקאות ואסוף חלקי פאזל</p>
+              <span className="inline-flex items-center gap-1 text-primary font-bold text-sm">התחל <ArrowRight className="w-4 h-4 rtl:rotate-180" /></span>
+            </div>
           </button>
         </div>
       </main>
