@@ -195,7 +195,7 @@ export default function BalloonsGame() {
             ))}
           </div>
           <div className="bg-white/85 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">⏱ {timeLeft}s</div>
-          <div className="bg-white/85 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">Score: {score}</div>
+          <div className="bg-white/85 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">Score: {score} / {targetScore}</div>
           <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="bg-white/85 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
         </div>
 
