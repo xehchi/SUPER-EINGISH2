@@ -34,6 +34,9 @@ export default function BalloonsGame() {
   const allPairs = games.linkingPairs;
   const wordsCount = Math.min(games.wordsCount || 6, allPairs.length);
   const pairs = useMemo(() => [...allPairs].sort(() => Math.random() - 0.5).slice(0, wordsCount), [moduleId]);
+  const targetScore = games.targetScore ?? 100;
+  const pointsCorrect = games.pointsCorrect ?? 10;
+  const pointsWrong = games.pointsWrong ?? -5;
   const [livesStart] = useState(games.livesStart);
   const [lives, setLives] = useState(livesStart);
   const [score, setScore] = useState(0);
