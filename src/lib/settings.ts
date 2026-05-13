@@ -217,16 +217,24 @@ export const DEFAULT_SETTINGS: AppSettings = {
   requireEmailLogin: false,
   aboutContent: `# About Super English
 
-ברוכים הבאים ל-**Super English**!
+Welcome to **Super English**!
 
-אתר זה נבנה כדי לסייע לתלמידים להתכונן לבגרות באנגלית בצורה אינטראקטיבית, מהנה ויעילה.
+This platform was built to help **girls and women** prepare for the English Bagrut exam in a fun, interactive and effective way.
 
-- תרגול אינטראקטיבי
-- משוב מיידי
-- אופליין מלא`,
+- Interactive practice
+- Immediate feedback
+- Fully offline
+
+> *For girls and women only.*
+
+---
+
+**Are you ready?**
+
+**Yes, I am!**`,
   recommendations: [
-    { id: "1", name: "מירי כהן", role: "מורה לאנגלית", text: "כלי נפלא לתלמידים! עוזר מאוד בהכנה לבגרות." },
-    { id: "2", name: "דוד לוי", role: "תלמיד י\"ב", text: "התרגולים ברורים והעיצוב נעים מאוד לעבודה." },
+    { id: "1", name: "ד\"ר שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
+    { id: "2", name: "שרה קיסנר", role: "רכזת פרויקטים לקידום יזמות בהוראה", text: "תרגול אינטראקטיבי, משוב מיידי ועיצוב מזמין — מומלץ מאוד." },
   ],
   modules: { A: defaultModule("A"), C: defaultModule("C"), E: defaultModule("E"), G: defaultModule("G") },
   defaultSentences: [
