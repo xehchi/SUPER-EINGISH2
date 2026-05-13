@@ -110,6 +110,9 @@ function Stage1({ config, onNext }: any) {
 function Stage2({ moduleId, onNext, onBack }: any) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const iframeRef = (typeof window !== "undefined" ? (window as any).__pdfRef ||= { current: null as HTMLIFrameElement | null } : { current: null });
+
   useEffect(() => {
     let url: string | null = null;
     (async () => {
@@ -125,13 +128,40 @@ function Stage2({ moduleId, onNext, onBack }: any) {
     return () => { if (url) URL.revokeObjectURL(url); };
   }, [moduleId]);
 
+  // Auto-scroll the PDF iframe (same-origin blob → window scroll is accessible)
+  useEffect(() => {
+    if (!pdfUrl) return;
+    const interval = setInterval(() => {
+      if (paused) return;
+      const f = iframeRef.current;
+      try {
+        const w = f?.contentWindow as any;
+        if (!w) return;
+        const doc = w.document;
+        const scroller = doc?.scrollingElement || doc?.documentElement || doc?.body;
+        if (!scroller) return;
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        if (scroller.scrollTop >= max - 1) scroller.scrollTop = 0;
+        else scroller.scrollTop += 1.2;
+      } catch { /* cross-origin guard */ }
+    }, 40);
+    return () => clearInterval(interval);
+  }, [pdfUrl, paused]);
+
   return (
     <div className="flex flex-col items-center animate-slide-up">
       <div className="w-full flex items-center justify-between mb-4 gap-2 flex-wrap">
         <h2 className="text-2xl md:text-3xl font-extrabold text-foreground flex-1 text-center text-gradient-primary animate-float">בגרות לדוגמה</h2>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="w-full max-w-5xl mx-auto bg-gradient-to-br from-muted to-card rounded-2xl overflow-hidden border-2 border-primary/20 shadow-elegant flex items-center justify-center animate-pop-in" style={{ height: "65vh" }}>
+      <div
+        className="w-full max-w-5xl mx-auto bg-gradient-to-br from-muted to-card rounded-2xl overflow-hidden border-2 border-primary/20 shadow-elegant flex items-center justify-center animate-pop-in"
+        style={{ height: "65vh" }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
         {error || !pdfUrl ? (
           <div className="text-center text-muted-foreground p-6 animate-pop-in">
             <FileX className="w-14 h-14 mx-auto mb-3 opacity-60 animate-float" />
@@ -139,11 +169,15 @@ function Stage2({ moduleId, onNext, onBack }: any) {
             <div className="text-sm">העלה קובץ בגרות בממשק הניהול ל-Module {moduleId}.</div>
           </div>
         ) : (
-          <object data={pdfUrl + "#toolbar=0&navpanes=0&view=FitH"} type="application/pdf" className="w-full h-full mx-auto">
-            <iframe src={pdfUrl} title="exam" className="w-full h-full" />
-          </object>
+          <iframe
+            ref={(el) => { iframeRef.current = el; }}
+            src={pdfUrl + "#toolbar=0&navpanes=0&view=FitH"}
+            title="exam"
+            className="w-full h-full"
+          />
         )}
       </div>
+      <div className="text-xs text-muted-foreground mt-2">גלילה אוטומטית — העבירי את העכבר על הקובץ כדי להשהות</div>
       <div className="w-full flex justify-end mt-6">
         <Button onClick={onNext} size="lg" className="rounded-full shadow-elegant animate-pulse-glow">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
       </div>
