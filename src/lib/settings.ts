@@ -53,7 +53,7 @@ export interface ModuleConfig {
   stage4: { buttonLabel: string; translation: string };
   stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[]; openQuestion: OpenQuestion };
   stage6: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
-  stage7: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
+  stage7: { buttonLabel: string; translation: string; title?: string; author?: string; paragraphs?: string[]; bodyText: string; questions: QuizQuestion[] };
   games: ModuleGames;
   pdfKey?: string;
   sentencesXlsxKey?: string;
