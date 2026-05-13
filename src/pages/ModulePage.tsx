@@ -78,8 +78,8 @@ export default function ModulePage() {
           {stage === 3 && <Stage3 moduleId={moduleId} config={config} progress={progress} onSelect={setStage} onCert={showCert} navigate={navigate} />}
           {stage === 4 && <Stage4 settings={settings} config={config} onNext={() => complete("stage4", 3)} onBack={() => setStage(3)} />}
           {stage === 5 && <Stage5 settings={settings} config={config} onNext={() => complete("stage5", 3)} onBack={() => setStage(3)} />}
-          {stage === 6 && <StageQuiz settings={settings} onNext={() => complete("stage6", 3)} onBack={() => setStage(3)} title="קראו את הבית הראשון והאחרון, נסו להבין את רעיון הטקסט:" body={config.stage6.bodyText} questions={config.stage6.questions} />}
-          {stage === 7 && <StageQuiz settings={settings} onNext={() => complete("stage7", 3)} onBack={() => setStage(3)} title="לפני קריאת הטקסט, קרא את השאלות. ניתן לקרוא שאלות המתייחסות לבית ספציפי ולענות עליהן." body={config.stage7.bodyText} questions={config.stage7.questions} />}
+          {stage === 6 && <StageQuiz a5 settings={settings} onNext={() => complete("stage6", 3)} onBack={() => setStage(3)} title="Read the first and last stanzas — try to understand the text's idea" titleHe="קראו את הבית הראשון והאחרון, נסו להבין את רעיון הטקסט" body={config.stage6.bodyText} questions={config.stage6.questions} />}
+          {stage === 7 && <Stage7View settings={settings} config={config} onNext={() => complete("stage7", 3)} onBack={() => setStage(3)} />}
           {stage === 8 && <Stage8 onNext={() => complete("stage8", 3)} onBack={() => setStage(3)} />}
         </div>
       </main>
