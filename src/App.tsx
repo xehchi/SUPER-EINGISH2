@@ -12,6 +12,7 @@ import Admin from "./pages/Admin";
 import GamesHub from "./pages/games/GamesHub";
 import BalloonsGame from "./pages/games/BalloonsGame";
 import PuzzleGame from "./pages/games/PuzzleGame";
+import SwipeGame from "./pages/games/SwipeGame";
 import NotFound from "./pages/NotFound.tsx";
 import { initSettings, loadSettings } from "./lib/settings";
 import { applyFromSettings } from "./lib/theme";
@@ -52,10 +53,12 @@ const App = () => {
             <Route path="/module/:id/games" element={<GamesHub />} />
             <Route path="/module/:id/games/balloons" element={<BalloonsGame />} />
             <Route path="/module/:id/games/puzzle" element={<PuzzleGame />} />
+            <Route path="/module/:id/games/swipe" element={<SwipeGame />} />
             {/* legacy routes */}
             <Route path="/games" element={<GamesHub />} />
             <Route path="/games/balloons" element={<BalloonsGame />} />
             <Route path="/games/puzzle" element={<PuzzleGame />} />
+            <Route path="/games/swipe" element={<SwipeGame />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
