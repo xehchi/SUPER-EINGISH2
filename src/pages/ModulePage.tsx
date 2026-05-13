@@ -452,7 +452,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
   );
 }
 
-function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
+function StageQuiz({ settings, title, titleHe, body, questions, onNext, onBack, a5 }: any) {
   const [compliments, setCompliments] = useState<string[]>(settings.defaultCompliments);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [feedback, setFeedback] = useState("");
@@ -480,15 +480,31 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
     } else playWrong();
   };
 
+  // Compliment under the main title (centered)
+  const compliment = pickRandom(settings.defaultCompliments, "");
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-xl md:text-2xl font-bold text-center flex-1 text-foreground">{title}</h2>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gradient-primary uppercase tracking-wide" dir="ltr">{title}</h2>
+          {titleHe && <div className="text-sm text-muted-foreground" dir="rtl">{titleHe}</div>}
+          {compliment && <div className="mt-2 inline-block bg-accent/60 px-4 py-1 rounded-full text-sm font-bold text-accent-foreground animate-pop-in">{compliment}</div>}
+        </div>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-muted rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] lg:overflow-auto no-copy" dir="ltr" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>{body}</div>
-        <div className="space-y-4">
+      <div className={a5 ? "grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto" : "grid lg:grid-cols-2 gap-6"}>
+        {/* Left = text (LTR), styled as A5 page when a5=true */}
+        <div
+          className={`bg-white rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground no-copy shadow-soft border border-border ${a5 ? "lg:aspect-[1/1.414] lg:max-h-[80vh] overflow-auto" : "lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] overflow-auto"}`}
+          dir="ltr"
+          onCopy={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          {body}
+        </div>
+        {/* Right = questions (RTL container, LTR question content) */}
+        <div className="space-y-4" dir="rtl">
           {questions.map((q: any, qi: number) => (
             <div key={qi} className="bg-card border border-border rounded-xl p-5 shadow-soft hover:shadow-elegant transition-shadow">
               <div className="font-bold mb-3 text-foreground" dir="ltr">{qi + 1}. {q.question}</div>
@@ -503,7 +519,7 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
                         correct ? "border-primary bg-accent text-accent-foreground font-bold" :
                         wrong ? "border-destructive bg-destructive/10 animate-shake" :
                         "border-border hover:border-primary hover:bg-accent/30"
-                      }`}>{o}</button>
+                      }`}>{String.fromCharCode(97 + oi)}. {o}</button>
                   );
                 })}
               </div>
@@ -511,6 +527,92 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
           ))}
         </div>
       </div>
+      {feedback && (
+        <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
+      )}
+      {allCorrect && (
+        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
+      )}
+    </div>
+  );
+}
+
+// Stage 7 — pre-reading questions appear BEFORE the text. Each paragraph
+// shows a roman numeral (i, ii, iii…) on its left margin, centered vertically.
+function Stage7View({ settings, config, onNext, onBack }: any) {
+  const [compliments, setCompliments] = useState<string[]>(settings.defaultCompliments);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [feedback, setFeedback] = useState("");
+  const questions = config.stage7.questions || [];
+  const paragraphs: string[] = config.stage7.paragraphs?.length
+    ? config.stage7.paragraphs
+    : (config.stage7.bodyText || "").split(/\n\s*\n/).filter(Boolean);
+  const title = config.stage7.title || "Untitled";
+  const author = config.stage7.author || "";
+  const allCorrect = questions.length > 0 && questions.every((q: any, i: number) => answers[i] === q.correctIndex);
+  const compliment = pickRandom(settings.defaultCompliments, "");
+
+  const choose = (qi: number, oi: number) => {
+    if (answers[qi] === questions[qi].correctIndex) return;
+    setAnswers({ ...answers, [qi]: oi });
+    if (oi === questions[qi].correctIndex) {
+      setFeedback(pickRandom(compliments, "Excellent!")); fireConfetti(); playCorrect();
+      setTimeout(() => setFeedback(""), 1500);
+    } else playWrong();
+  };
+
+  const roman = (n: number) => ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][n] || `${n + 1}`;
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gradient-primary uppercase tracking-wide" dir="ltr">PRE-READING QUESTIONS</h2>
+          <div className="text-sm text-muted-foreground" dir="rtl">שאלות קדם קריאה — קראו את השאלות לפני הטקסט</div>
+          {compliment && <div className="mt-2 inline-block bg-accent/60 px-4 py-1 rounded-full text-sm font-bold text-accent-foreground animate-pop-in">{compliment}</div>}
+        </div>
+        <BackBtn onBack={onBack} />
+      </div>
+
+      {/* Questions FIRST */}
+      <div className="space-y-3 mb-6 max-w-4xl mx-auto" dir="rtl">
+        {questions.map((q: any, qi: number) => (
+          <div key={qi} className="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-5 shadow-soft animate-pop-in">
+            <div className="font-bold mb-3 text-yellow-900" dir="ltr">{qi + 1}. {q.question}</div>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {q.options.map((o: string, oi: number) => {
+                const picked = answers[qi] === oi;
+                const correct = picked && oi === q.correctIndex;
+                const wrong = picked && oi !== q.correctIndex;
+                return (
+                  <button key={oi} onClick={() => choose(qi, oi)} dir="ltr"
+                    className={`text-left p-3 rounded-lg border-2 transition-all ${
+                      correct ? "border-primary bg-accent text-accent-foreground font-bold" :
+                      wrong ? "border-destructive bg-destructive/10 animate-shake" :
+                      "border-border bg-white hover:border-primary"
+                    }`}>{String.fromCharCode(97 + oi)}. {o}</button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Then the text with roman numerals on the left margin */}
+      <div className="bg-white rounded-2xl border border-border shadow-soft p-6 md:p-8 max-w-4xl mx-auto no-copy" dir="ltr"
+           onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
+        <h3 className="text-2xl font-extrabold text-center mb-1 text-foreground">{title}</h3>
+        {author && <p className="text-center text-muted-foreground mb-6">by {author}</p>}
+        <div className="space-y-5">
+          {paragraphs.map((p: string, i: number) => (
+            <div key={i} className="relative pl-14">
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 text-3xl font-extrabold text-primary/70 italic select-none">{roman(i)}</span>
+              <p className="leading-relaxed text-foreground">{p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {feedback && (
         <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
       )}
