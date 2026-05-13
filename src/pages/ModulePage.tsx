@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -111,7 +111,7 @@ function Stage2({ moduleId, onNext, onBack }: any) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [paused, setPaused] = useState(false);
-  const iframeRef = (typeof window !== "undefined" ? (window as any).__pdfRef ||= { current: null as HTMLIFrameElement | null } : { current: null });
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
     let url: string | null = null;
