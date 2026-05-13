@@ -128,7 +128,11 @@ export default function BalloonsGame() {
     if (b.en === currentEn) {
       lockRef.current = true;
       playCorrect(); fireConfetti();
-      setScore((s) => s + 10);
+      setScore((s) => {
+        const ns = s + pointsCorrect;
+        if (ns >= targetScore) { setOver("win"); bigConfetti(); playWin(); }
+        return ns;
+      });
       setFeedback("✓ Correct!");
 
       // Compute target = basket position (relative to arena)
@@ -136,12 +140,11 @@ export default function BalloonsGame() {
       const basket = basketRef.current!;
       const aRect = arena.getBoundingClientRect();
       const bRect = basket.getBoundingClientRect();
-      const targetX = bRect.left - aRect.left + bRect.width / 2 - 50;  // 50 ≈ half balloon
-      const targetY = bRect.top - aRect.top - 110;                      // sit above basket
+      const targetX = bRect.left - aRect.left + bRect.width / 2 - 50;
+      const targetY = bRect.top - aRect.top - 110;
 
       setBalloons((bs) => bs.map((x) => x.id === b.id ? { ...x, flying: true, x: targetX, y: targetY } : x));
 
-      // After fly-to-basket → lift off together
       setTimeout(() => {
         setBasketLifting(true);
         setBalloons((bs) => bs.map((x) => x.id === b.id ? { ...x, liftOff: true } : x));
@@ -151,13 +154,23 @@ export default function BalloonsGame() {
           const next = remainingPairs.filter((p) => p.en !== currentEn);
           setRemainingPairs(next);
           lockRef.current = false;
-          advanceWord(next);
+          // Re-cycle words if needed (so player can keep earning points to 100)
+          if (next.length === 0) {
+            setRemainingPairs([...pairs]);
+            setCurrentEn(pairs[0]?.en ?? "");
+          } else {
+            advanceWord(next);
+          }
         }, 1100);
       }, 700);
     } else {
       playWrong();
+      setScore((s) => Math.max(0, s + pointsWrong));
       setLives((l) => { const nl = l - 1; if (nl <= 0) setOver("lose"); return nl; });
-      setFeedback("✗ Try again");
+      setFeedback(`✗ ${pointsWrong}`);
+      // shake the arena
+      arenaRef.current?.classList.add("animate-shake");
+      setTimeout(() => arenaRef.current?.classList.remove("animate-shake"), 350);
       setTimeout(() => setFeedback(""), 700);
     }
   };
