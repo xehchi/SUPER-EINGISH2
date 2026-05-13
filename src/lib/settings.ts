@@ -23,13 +23,25 @@ export interface OpenQuestion {
   correctIndex: number;        // for mcq
 }
 
+export interface SwipeParagraph {
+  id: string;
+  body: string;
+  connectors: string[]; // exact connector words to find in the paragraph
+  question: string;
+  acceptableAnswers: string[];
+}
+
 export interface ModuleGames {
   enabled: boolean;
   livesStart: number;
   durationSec: number;       // total game time
   wordsCount: number;        // how many words in a balloons round
+  targetScore?: number;      // balloons: points needed to win (default 100)
+  pointsCorrect?: number;    // default +10
+  pointsWrong?: number;      // default -5
   linkingPairs: { en: string; he: string }[];
   puzzles: PuzzleParagraph[];
+  swipeParagraphs?: SwipeParagraph[];
 }
 
 export interface ModuleConfig {
