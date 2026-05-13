@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -78,8 +78,8 @@ export default function ModulePage() {
           {stage === 3 && <Stage3 moduleId={moduleId} config={config} progress={progress} onSelect={setStage} onCert={showCert} navigate={navigate} />}
           {stage === 4 && <Stage4 settings={settings} config={config} onNext={() => complete("stage4", 3)} onBack={() => setStage(3)} />}
           {stage === 5 && <Stage5 settings={settings} config={config} onNext={() => complete("stage5", 3)} onBack={() => setStage(3)} />}
-          {stage === 6 && <StageQuiz settings={settings} onNext={() => complete("stage6", 3)} onBack={() => setStage(3)} title="קראו את הבית הראשון והאחרון, נסו להבין את רעיון הטקסט:" body={config.stage6.bodyText} questions={config.stage6.questions} />}
-          {stage === 7 && <StageQuiz settings={settings} onNext={() => complete("stage7", 3)} onBack={() => setStage(3)} title="לפני קריאת הטקסט, קרא את השאלות. ניתן לקרוא שאלות המתייחסות לבית ספציפי ולענות עליהן." body={config.stage7.bodyText} questions={config.stage7.questions} />}
+          {stage === 6 && <StageQuiz a5 settings={settings} onNext={() => complete("stage6", 3)} onBack={() => setStage(3)} title="Read the first and last stanzas — try to understand the text's idea" titleHe="קראו את הבית הראשון והאחרון, נסו להבין את רעיון הטקסט" body={config.stage6.bodyText} questions={config.stage6.questions} />}
+          {stage === 7 && <Stage7View settings={settings} config={config} onNext={() => complete("stage7", 3)} onBack={() => setStage(3)} />}
           {stage === 8 && <Stage8 onNext={() => complete("stage8", 3)} onBack={() => setStage(3)} />}
         </div>
       </main>
@@ -110,6 +110,9 @@ function Stage1({ config, onNext }: any) {
 function Stage2({ moduleId, onNext, onBack }: any) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+
   useEffect(() => {
     let url: string | null = null;
     (async () => {
@@ -125,13 +128,40 @@ function Stage2({ moduleId, onNext, onBack }: any) {
     return () => { if (url) URL.revokeObjectURL(url); };
   }, [moduleId]);
 
+  // Auto-scroll the PDF iframe (same-origin blob → window scroll is accessible)
+  useEffect(() => {
+    if (!pdfUrl) return;
+    const interval = setInterval(() => {
+      if (paused) return;
+      const f = iframeRef.current;
+      try {
+        const w = f?.contentWindow as any;
+        if (!w) return;
+        const doc = w.document;
+        const scroller = doc?.scrollingElement || doc?.documentElement || doc?.body;
+        if (!scroller) return;
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        if (scroller.scrollTop >= max - 1) scroller.scrollTop = 0;
+        else scroller.scrollTop += 1.2;
+      } catch { /* cross-origin guard */ }
+    }, 40);
+    return () => clearInterval(interval);
+  }, [pdfUrl, paused]);
+
   return (
     <div className="flex flex-col items-center animate-slide-up">
       <div className="w-full flex items-center justify-between mb-4 gap-2 flex-wrap">
         <h2 className="text-2xl md:text-3xl font-extrabold text-foreground flex-1 text-center text-gradient-primary animate-float">בגרות לדוגמה</h2>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="w-full max-w-5xl mx-auto bg-gradient-to-br from-muted to-card rounded-2xl overflow-hidden border-2 border-primary/20 shadow-elegant flex items-center justify-center animate-pop-in" style={{ height: "65vh" }}>
+      <div
+        className="w-full max-w-5xl mx-auto bg-gradient-to-br from-muted to-card rounded-2xl overflow-hidden border-2 border-primary/20 shadow-elegant flex items-center justify-center animate-pop-in"
+        style={{ height: "65vh" }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
         {error || !pdfUrl ? (
           <div className="text-center text-muted-foreground p-6 animate-pop-in">
             <FileX className="w-14 h-14 mx-auto mb-3 opacity-60 animate-float" />
@@ -139,11 +169,15 @@ function Stage2({ moduleId, onNext, onBack }: any) {
             <div className="text-sm">העלה קובץ בגרות בממשק הניהול ל-Module {moduleId}.</div>
           </div>
         ) : (
-          <object data={pdfUrl + "#toolbar=0&navpanes=0&view=FitH"} type="application/pdf" className="w-full h-full mx-auto">
-            <iframe src={pdfUrl} title="exam" className="w-full h-full" />
-          </object>
+          <iframe
+            ref={(el) => { iframeRef.current = el; }}
+            src={pdfUrl + "#toolbar=0&navpanes=0&view=FitH"}
+            title="exam"
+            className="w-full h-full"
+          />
         )}
       </div>
+      <div className="text-xs text-muted-foreground mt-2">גלילה אוטומטית — העבירי את העכבר על הקובץ כדי להשהות</div>
       <div className="w-full flex justify-end mt-6">
         <Button onClick={onNext} size="lg" className="rounded-full shadow-elegant animate-pulse-glow">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
       </div>
@@ -199,7 +233,7 @@ function Stage3({ moduleId, config, progress, onSelect, onCert, navigate }: any)
           </Button>
           {gamesEnabled && (
             <Button onClick={() => navigate(`/module/${moduleId}/games`)} size="lg" variant="secondary" className="rounded-full gap-2 shadow-elegant">
-              <Gamepad2 className="w-5 h-5" /> Bonus Games
+              <Gamepad2 className="w-5 h-5" /> המשך תרגול - Practice
             </Button>
           )}
         </div>
@@ -418,7 +452,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
   );
 }
 
-function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
+function StageQuiz({ settings, title, titleHe, body, questions, onNext, onBack, a5 }: any) {
   const [compliments, setCompliments] = useState<string[]>(settings.defaultCompliments);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [feedback, setFeedback] = useState("");
@@ -446,15 +480,31 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
     } else playWrong();
   };
 
+  // Compliment under the main title (centered)
+  const compliment = pickRandom(settings.defaultCompliments, "");
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-xl md:text-2xl font-bold text-center flex-1 text-foreground">{title}</h2>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gradient-primary uppercase tracking-wide" dir="ltr">{title}</h2>
+          {titleHe && <div className="text-sm text-muted-foreground" dir="rtl">{titleHe}</div>}
+          {compliment && <div className="mt-2 inline-block bg-accent/60 px-4 py-1 rounded-full text-sm font-bold text-accent-foreground animate-pop-in">{compliment}</div>}
+        </div>
         <BackBtn onBack={onBack} />
       </div>
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-muted rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] lg:overflow-auto no-copy" dir="ltr" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>{body}</div>
-        <div className="space-y-4">
+      <div className={a5 ? "grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto" : "grid lg:grid-cols-2 gap-6"}>
+        {/* Left = text (LTR), styled as A5 page when a5=true */}
+        <div
+          className={`bg-white rounded-xl p-6 leading-relaxed whitespace-pre-wrap text-foreground no-copy shadow-soft border border-border ${a5 ? "lg:aspect-[1/1.414] lg:max-h-[80vh] overflow-auto" : "lg:sticky lg:top-20 lg:self-start lg:max-h-[70vh] overflow-auto"}`}
+          dir="ltr"
+          onCopy={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          {body}
+        </div>
+        {/* Right = questions (RTL container, LTR question content) */}
+        <div className="space-y-4" dir="rtl">
           {questions.map((q: any, qi: number) => (
             <div key={qi} className="bg-card border border-border rounded-xl p-5 shadow-soft hover:shadow-elegant transition-shadow">
               <div className="font-bold mb-3 text-foreground" dir="ltr">{qi + 1}. {q.question}</div>
@@ -469,7 +519,7 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
                         correct ? "border-primary bg-accent text-accent-foreground font-bold" :
                         wrong ? "border-destructive bg-destructive/10 animate-shake" :
                         "border-border hover:border-primary hover:bg-accent/30"
-                      }`}>{o}</button>
+                      }`}>{String.fromCharCode(97 + oi)}. {o}</button>
                   );
                 })}
               </div>
@@ -477,6 +527,92 @@ function StageQuiz({ settings, title, body, questions, onNext, onBack }: any) {
           ))}
         </div>
       </div>
+      {feedback && (
+        <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
+      )}
+      {allCorrect && (
+        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
+      )}
+    </div>
+  );
+}
+
+// Stage 7 — pre-reading questions appear BEFORE the text. Each paragraph
+// shows a roman numeral (i, ii, iii…) on its left margin, centered vertically.
+function Stage7View({ settings, config, onNext, onBack }: any) {
+  const [compliments, setCompliments] = useState<string[]>(settings.defaultCompliments);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [feedback, setFeedback] = useState("");
+  const questions = config.stage7.questions || [];
+  const paragraphs: string[] = config.stage7.paragraphs?.length
+    ? config.stage7.paragraphs
+    : (config.stage7.bodyText || "").split(/\n\s*\n/).filter(Boolean);
+  const title = config.stage7.title || "Untitled";
+  const author = config.stage7.author || "";
+  const allCorrect = questions.length > 0 && questions.every((q: any, i: number) => answers[i] === q.correctIndex);
+  const compliment = pickRandom(settings.defaultCompliments, "");
+
+  const choose = (qi: number, oi: number) => {
+    if (answers[qi] === questions[qi].correctIndex) return;
+    setAnswers({ ...answers, [qi]: oi });
+    if (oi === questions[qi].correctIndex) {
+      setFeedback(pickRandom(compliments, "Excellent!")); fireConfetti(); playCorrect();
+      setTimeout(() => setFeedback(""), 1500);
+    } else playWrong();
+  };
+
+  const roman = (n: number) => ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][n] || `${n + 1}`;
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gradient-primary uppercase tracking-wide" dir="ltr">PRE-READING QUESTIONS</h2>
+          <div className="text-sm text-muted-foreground" dir="rtl">שאלות קדם קריאה — קראו את השאלות לפני הטקסט</div>
+          {compliment && <div className="mt-2 inline-block bg-accent/60 px-4 py-1 rounded-full text-sm font-bold text-accent-foreground animate-pop-in">{compliment}</div>}
+        </div>
+        <BackBtn onBack={onBack} />
+      </div>
+
+      {/* Questions FIRST */}
+      <div className="space-y-3 mb-6 max-w-4xl mx-auto" dir="rtl">
+        {questions.map((q: any, qi: number) => (
+          <div key={qi} className="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-5 shadow-soft animate-pop-in">
+            <div className="font-bold mb-3 text-yellow-900" dir="ltr">{qi + 1}. {q.question}</div>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {q.options.map((o: string, oi: number) => {
+                const picked = answers[qi] === oi;
+                const correct = picked && oi === q.correctIndex;
+                const wrong = picked && oi !== q.correctIndex;
+                return (
+                  <button key={oi} onClick={() => choose(qi, oi)} dir="ltr"
+                    className={`text-left p-3 rounded-lg border-2 transition-all ${
+                      correct ? "border-primary bg-accent text-accent-foreground font-bold" :
+                      wrong ? "border-destructive bg-destructive/10 animate-shake" :
+                      "border-border bg-white hover:border-primary"
+                    }`}>{String.fromCharCode(97 + oi)}. {o}</button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Then the text with roman numerals on the left margin */}
+      <div className="bg-white rounded-2xl border border-border shadow-soft p-6 md:p-8 max-w-4xl mx-auto no-copy" dir="ltr"
+           onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
+        <h3 className="text-2xl font-extrabold text-center mb-1 text-foreground">{title}</h3>
+        {author && <p className="text-center text-muted-foreground mb-6">by {author}</p>}
+        <div className="space-y-5">
+          {paragraphs.map((p: string, i: number) => (
+            <div key={i} className="relative pl-14">
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 text-3xl font-extrabold text-primary/70 italic select-none">{roman(i)}</span>
+              <p className="leading-relaxed text-foreground">{p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {feedback && (
         <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
       )}
@@ -496,17 +632,34 @@ function Stage8({ onNext, onBack }: any) {
   ];
   return (
     <div>
-      <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-2xl font-extrabold text-center flex-1 text-foreground">תקציר הטיפים / Summary of Tips</h2>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1" />
         <BackBtn onBack={onBack} />
+      </div>
+      {/* Colorful, centered Summary of Tips title */}
+      <div className="text-center mb-8 animate-pop-in">
+        <h2
+          className="inline-block text-4xl md:text-6xl font-extrabold tracking-wide uppercase px-6 py-3 rounded-2xl"
+          dir="ltr"
+          style={{
+            backgroundImage: "linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#b16cea)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            filter: "drop-shadow(0 2px 8px rgba(0,0,0,.15))",
+          }}
+        >
+          Summary of Tips
+        </h2>
+        <div className="text-base text-muted-foreground mt-1" dir="rtl">תקציר הטיפים</div>
       </div>
       <ol className="space-y-4 max-w-3xl mx-auto">
         {tips.map((t, i) => (
-          <li key={i} className="bg-accent/50 border border-border rounded-xl p-5 flex gap-4 items-start animate-slide-up" style={{ animationDelay: `${i * 100}ms` }}>
-            <div className="w-10 h-10 rounded-full bg-gradient-primary text-white font-bold flex items-center justify-center shrink-0">{i + 1}</div>
+          <li key={i} className="bg-gradient-to-r from-accent/60 via-card to-accent/60 border-2 border-primary/20 rounded-2xl p-5 flex gap-4 items-start animate-slide-up shadow-soft" style={{ animationDelay: `${i * 100}ms` }}>
+            <div className="w-12 h-12 rounded-full bg-gradient-primary text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-soft">{i + 1}</div>
             <div className="flex-1">
-              <div className="font-bold mb-1 text-foreground">{t.he}</div>
-              <div className="text-sm text-muted-foreground" dir="ltr">{t.en}</div>
+              <div className="font-bold mb-1 text-foreground text-lg" dir="ltr">{t.en}</div>
+              <div className="text-sm text-muted-foreground" dir="rtl">{t.he}</div>
             </div>
           </li>
         ))}

@@ -23,13 +23,25 @@ export interface OpenQuestion {
   correctIndex: number;        // for mcq
 }
 
+export interface SwipeParagraph {
+  id: string;
+  body: string;
+  connectors: string[]; // exact connector words to find in the paragraph
+  question: string;
+  acceptableAnswers: string[];
+}
+
 export interface ModuleGames {
   enabled: boolean;
   livesStart: number;
   durationSec: number;       // total game time
   wordsCount: number;        // how many words in a balloons round
+  targetScore?: number;      // balloons: points needed to win (default 100)
+  pointsCorrect?: number;    // default +10
+  pointsWrong?: number;      // default -5
   linkingPairs: { en: string; he: string }[];
   puzzles: PuzzleParagraph[];
+  swipeParagraphs?: SwipeParagraph[];
 }
 
 export interface ModuleConfig {
@@ -41,7 +53,7 @@ export interface ModuleConfig {
   stage4: { buttonLabel: string; translation: string };
   stage5: { buttonLabel: string; translation: string; bodyText: string; wordsToHighlight: string[]; openQuestion: OpenQuestion };
   stage6: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
-  stage7: { buttonLabel: string; translation: string; bodyText: string; questions: QuizQuestion[] };
+  stage7: { buttonLabel: string; translation: string; title?: string; author?: string; paragraphs?: string[]; bodyText: string; questions: QuizQuestion[] };
   games: ModuleGames;
   pdfKey?: string;
   sentencesXlsxKey?: string;
@@ -79,35 +91,63 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
   indexTitle: "some basic tips for doing an unseen",
   stage4: { buttonLabel: "title and ideas", translation: "כותרת ורעיונות" },
   stage5: {
-    buttonLabel: "dates names and numbers",
+    buttonLabel: "Dates, Names And Numbers",
     translation: "תאריכים, שמות ומספרים",
-    bodyText: "On Monday, March 5th, 2023, Sarah Cohen and David Levi traveled from Tel Aviv to Jerusalem. They met 12 students at the Hebrew University and gave 3 lectures about climate change. The event was organized by Professor Miller in November.",
-    wordsToHighlight: ["Monday", "March", "Sarah", "David", "Tel Aviv", "Jerusalem", "12", "3", "Miller", "November"],
+    bodyText: "Two years ago, on the 3rd of August, 2024, Professor David Clark from Oxford decided to do a similar research on high school students. Fifty high school students from London and Manchester took part in the study. For 6 months, they spent about 20 minutes a day on creative thinking exercises. The results were published on January 15th, 2025 in the Journal of Education. Sarah Cohen, a student from Liverpool, said the program changed her life.",
+    wordsToHighlight: ["Two", "years", "3rd", "August", "2024", "David Clark", "Oxford", "Fifty", "London", "Manchester", "6", "months", "20", "minutes", "January", "15th", "2025", "Sarah Cohen", "Liverpool"],
     openQuestion: {
       enabled: true,
       type: "open",
-      question: "Where did Sarah and David travel to?",
-      acceptableAnswers: ["Jerusalem", "to Jerusalem", "from tel aviv to jerusalem"],
-      options: ["Jerusalem", "Tel Aviv", "Haifa", "Eilat"],
-      correctIndex: 0,
+      question: "How many students took part in the study?",
+      acceptableAnswers: ["fifty", "50", "fifty students", "50 students"],
+      options: ["20", "Fifty", "Six", "One hundred"],
+      correctIndex: 1,
     },
   },
   stage6: {
-    buttonLabel: "first and last stanzas",
+    buttonLabel: "First And Last Stanzas",
     translation: "פסקאות ראשונה ואחרונה",
-    bodyText: "First stanza:\nThe sun rose slowly over the quiet village, painting the sky in shades of gold. Anna woke early, eager to begin her journey to the mountains where she had spent every summer of her childhood.\n\n... (middle paragraphs) ...\n\nLast stanza:\nAs the sun set behind the peaks, Anna realized that returning home was not about places — it was about rediscovering who she was. The mountains had given her the answer she had been searching for all year.",
+    bodyText: "First stanza:\nHave you ever been frightened or under stress and suddenly found yourself laughing? After a good laugh, you probably felt a lot better. Laughter often helps us deal with frightening or stressful situations. It relaxes us and makes us feel safe.\n\n... (middle paragraphs) ...\n\nLast stanza:\nAs a result of these findings, some hospitals trained doctors and nurses to encourage their patients to laugh more. In addition, doctors have published many articles about the effect of laughter on their patients. It seems that laughter is really a very serious subject!",
     questions: [
-      { question: "What is the main idea of the text?", options: ["Cooking recipes", "A journey of self discovery", "Sports news", "City traffic"], correctIndex: 1 },
-      { question: "Where does Anna go?", options: ["The beach", "The mountains", "The desert", "The city"], correctIndex: 1 },
+      {
+        question: "What is the text's message?",
+        options: [
+          "Laughter is frightening",
+          "Laughter is relaxing",
+          "Hospitals have published articles about laughter",
+          "Laughter makes people serious",
+        ],
+        correctIndex: 1,
+      },
     ],
   },
   stage7: {
-    buttonLabel: "pre-reading questions",
+    buttonLabel: "Pre-Reading Questions",
     translation: "שאלות קדם קריאה",
-    bodyText: "Stanza 1: Recycling has become an essential practice in modern society...\nStanza 2: Many countries have introduced laws to reduce plastic usage...\nStanza 3: Schools play a key role in teaching the next generation about sustainability...",
+    title: "A Spy In Your Pocket",
+    author: "Frank Taylor",
+    paragraphs: [
+      "Cell phones are everywhere. Most teenagers cannot imagine life without one. They use them for messaging, music, photos and games — all day, every day.",
+      "A teenager named Mark from Boston says his phone knows everything about him: where he goes, who he talks to and even when he sleeps. He is one of millions of teenagers whose phones quietly track their lives.",
+      "Companies collect this information to sell better advertising. Privacy experts warn that users should know what data is being shared and have the right to say no.",
+    ],
+    bodyText: "",
     questions: [
-      { question: "What is the text mainly about?", options: ["Music", "Recycling and sustainability", "Sports", "Cooking"], correctIndex: 1 },
-      { question: "Who is mentioned as having a key role?", options: ["Doctors", "Schools", "Athletes", "Chefs"], correctIndex: 1 },
+      {
+        question: "What does the teenager Mark say about his phone? (para. ii)",
+        options: [
+          "It is broken",
+          "It knows everything about him",
+          "He never uses it",
+          "It belongs to his mother",
+        ],
+        correctIndex: 1,
+      },
+      {
+        question: "Who collects information from cell phones? (para. iii)",
+        options: ["Schools", "Companies", "Doctors", "Parents"],
+        correctIndex: 1,
+      },
     ],
   },
   games: {
@@ -115,12 +155,17 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
     livesStart: 3,
     durationSec: 90,
     wordsCount: 6,
+    targetScore: 100,
+    pointsCorrect: 10,
+    pointsWrong: -5,
     linkingPairs: [
       { en: "Because", he: "בגלל" },
       { en: "So that", he: "כדי ש" },
       { en: "So", he: "אז" },
+      { en: "In order to", he: "כדי ל" },
       { en: "Therefore", he: "לכן" },
       { en: "Although", he: "למרות ש" },
+      { en: "Despite", he: "למרות ה" },
       { en: "However", he: "אולם" },
       { en: "But", he: "אבל" },
       { en: "As a result", he: "כתוצאה מכך" },
@@ -133,6 +178,36 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
         acceptableAnswers: ["companies decided to give their employees a break", "give employees a break", "break from work"],
       },
     ],
+    swipeParagraphs: [
+      {
+        id: "s1",
+        body: "In her second study, Dr. Berger found that people who daydream find more creative solutions to problems. As a result, several companies decided to give their employees a break from work during the day, so that they could think more freely.",
+        connectors: ["As a result", "so that"],
+        question: "Why did several companies give their employees a break?",
+        acceptableAnswers: ["so that they could think more freely", "to think freely", "to daydream", "creative solutions"],
+      },
+      {
+        id: "s2",
+        body: "In Copenhagen, the city built additional lanes for cyclists because traffic was dangerous. In New York, however, planners separated cyclists from pedestrians in order to reduce accidents.",
+        connectors: ["because", "however", "in order to"],
+        question: "Why were lanes built in Copenhagen?",
+        acceptableAnswers: ["because traffic was dangerous", "traffic was dangerous", "dangerous traffic"],
+      },
+      {
+        id: "s3",
+        body: "Jeff Sloan says that the cell phone has become a personal spy. Although users do not realize it, sensitive information is tracked. Therefore, advertising companies must first get people's permission.",
+        connectors: ["Although", "Therefore"],
+        question: "What must advertising companies do before tracking people?",
+        acceptableAnswers: ["get people's permission", "get permission", "ask for permission"],
+      },
+      {
+        id: "s4",
+        body: "Jenny went to the library every afternoon so that she could finish her project on time. Despite the noise outside, she managed to concentrate, but she still needed help from the librarian.",
+        connectors: ["so that", "Despite", "but"],
+        question: "Why did Jenny go to the library every afternoon?",
+        acceptableAnswers: ["so that she could finish her project", "to finish her project", "finish her project on time"],
+      },
+    ],
   },
 });
 
@@ -142,16 +217,24 @@ export const DEFAULT_SETTINGS: AppSettings = {
   requireEmailLogin: false,
   aboutContent: `# About Super English
 
-ברוכים הבאים ל-**Super English**!
+Welcome to **Super English**!
 
-אתר זה נבנה כדי לסייע לתלמידים להתכונן לבגרות באנגלית בצורה אינטראקטיבית, מהנה ויעילה.
+This platform was built to help **girls and women** prepare for the English Bagrut exam in a fun, interactive and effective way.
 
-- תרגול אינטראקטיבי
-- משוב מיידי
-- אופליין מלא`,
+- Interactive practice
+- Immediate feedback
+- Fully offline
+
+> *For girls and women only.*
+
+---
+
+**Are you ready?**
+
+**Yes, I am!**`,
   recommendations: [
-    { id: "1", name: "מירי כהן", role: "מורה לאנגלית", text: "כלי נפלא לתלמידים! עוזר מאוד בהכנה לבגרות." },
-    { id: "2", name: "דוד לוי", role: "תלמיד י\"ב", text: "התרגולים ברורים והעיצוב נעים מאוד לעבודה." },
+    { id: "1", name: "ד\"ר שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
+    { id: "2", name: "שרה קיסנר", role: "רכזת פרויקטים לקידום יזמות בהוראה", text: "תרגול אינטראקטיבי, משוב מיידי ועיצוב מזמין — מומלץ מאוד." },
   ],
   modules: { A: defaultModule("A"), C: defaultModule("C"), E: defaultModule("E"), G: defaultModule("G") },
   defaultSentences: [
