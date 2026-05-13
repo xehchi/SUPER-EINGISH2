@@ -632,17 +632,34 @@ function Stage8({ onNext, onBack }: any) {
   ];
   return (
     <div>
-      <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-2xl font-extrabold text-center flex-1 text-foreground">תקציר הטיפים / Summary of Tips</h2>
+      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+        <div className="flex-1" />
         <BackBtn onBack={onBack} />
+      </div>
+      {/* Colorful, centered Summary of Tips title */}
+      <div className="text-center mb-8 animate-pop-in">
+        <h2
+          className="inline-block text-4xl md:text-6xl font-extrabold tracking-wide uppercase px-6 py-3 rounded-2xl"
+          dir="ltr"
+          style={{
+            backgroundImage: "linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#b16cea)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            filter: "drop-shadow(0 2px 8px rgba(0,0,0,.15))",
+          }}
+        >
+          Summary of Tips
+        </h2>
+        <div className="text-base text-muted-foreground mt-1" dir="rtl">תקציר הטיפים</div>
       </div>
       <ol className="space-y-4 max-w-3xl mx-auto">
         {tips.map((t, i) => (
-          <li key={i} className="bg-accent/50 border border-border rounded-xl p-5 flex gap-4 items-start animate-slide-up" style={{ animationDelay: `${i * 100}ms` }}>
-            <div className="w-10 h-10 rounded-full bg-gradient-primary text-white font-bold flex items-center justify-center shrink-0">{i + 1}</div>
+          <li key={i} className="bg-gradient-to-r from-accent/60 via-card to-accent/60 border-2 border-primary/20 rounded-2xl p-5 flex gap-4 items-start animate-slide-up shadow-soft" style={{ animationDelay: `${i * 100}ms` }}>
+            <div className="w-12 h-12 rounded-full bg-gradient-primary text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-soft">{i + 1}</div>
             <div className="flex-1">
-              <div className="font-bold mb-1 text-foreground">{t.he}</div>
-              <div className="text-sm text-muted-foreground" dir="ltr">{t.en}</div>
+              <div className="font-bold mb-1 text-foreground text-lg" dir="ltr">{t.en}</div>
+              <div className="text-sm text-muted-foreground" dir="rtl">{t.he}</div>
             </div>
           </li>
         ))}
