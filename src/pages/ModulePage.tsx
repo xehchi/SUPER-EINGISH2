@@ -233,7 +233,7 @@ function Stage3({ moduleId, config, progress, onSelect, onCert, navigate }: any)
           </Button>
           {gamesEnabled && (
             <Button onClick={() => navigate(`/module/${moduleId}/games`)} size="lg" variant="secondary" className="rounded-full gap-2 shadow-elegant">
-              <Gamepad2 className="w-5 h-5" /> Bonus Games
+              <Gamepad2 className="w-5 h-5" /> המשך תרגול - Practice
             </Button>
           )}
         </div>
