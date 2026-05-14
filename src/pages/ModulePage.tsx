@@ -636,29 +636,32 @@ function Stage8({ onNext, onBack }: any) {
         <div className="flex-1" />
         <BackBtn onBack={onBack} />
       </div>
-      {/* Colorful, centered Summary of Tips title */}
-      <div className="text-center mb-8 animate-pop-in">
-        <h2
-          className="inline-block text-4xl md:text-6xl font-extrabold tracking-wide uppercase px-6 py-3 rounded-2xl"
-          dir="ltr"
+      {/* Full-width, mature Summary of Tips banner */}
+      <div className="w-full text-center mb-10 animate-pop-in">
+        <div
+          className="w-full rounded-3xl px-8 py-10 md:py-14 shadow-elegant border border-border"
           style={{
-            backgroundImage: "linear-gradient(90deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#b16cea)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-            filter: "drop-shadow(0 2px 8px rgba(0,0,0,.15))",
+            background:
+              "linear-gradient(135deg, hsl(210 29% 24%) 0%, hsl(202 45% 38%) 55%, hsl(19 67% 55%) 100%)",
           }}
         >
-          Summary of Tips
-        </h2>
-        <div className="text-base text-muted-foreground mt-1" dir="rtl">תקציר הטיפים</div>
+          <h2
+            dir="ltr"
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase text-white"
+            style={{ letterSpacing: "0.04em", textShadow: "0 2px 18px rgba(0,0,0,.25)" }}
+          >
+            <span>SUMMARY OF TIPS</span>
+            <span className="ml-2">.</span>
+          </h2>
+          <div className="mt-3 text-base md:text-lg text-white/80" dir="rtl">תקציר הטיפים</div>
+        </div>
       </div>
-      <ol className="space-y-4 max-w-3xl mx-auto">
+      <ol className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
         {tips.map((t, i) => (
-          <li key={i} className="bg-gradient-to-r from-accent/60 via-card to-accent/60 border-2 border-primary/20 rounded-2xl p-5 flex gap-4 items-start animate-slide-up shadow-soft" style={{ animationDelay: `${i * 100}ms` }}>
-            <div className="w-12 h-12 rounded-full bg-gradient-primary text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-soft">{i + 1}</div>
+          <li key={i} className="bg-card border border-border rounded-2xl p-6 flex gap-4 items-start animate-slide-up shadow-soft hover:shadow-elegant transition-shadow duration-500" style={{ animationDelay: `${i * 140}ms` }}>
+            <div className="w-12 h-12 rounded-full bg-gradient-primary text-primary-foreground font-extrabold text-lg flex items-center justify-center shrink-0 shadow-soft">{i + 1}</div>
             <div className="flex-1">
-              <div className="font-bold mb-1 text-foreground text-lg" dir="ltr">{t.en}</div>
+              <div className="font-semibold mb-1 text-foreground text-lg" dir="ltr">{t.en}</div>
               <div className="text-sm text-muted-foreground" dir="rtl">{t.he}</div>
             </div>
           </li>
