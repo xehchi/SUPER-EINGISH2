@@ -15,15 +15,15 @@ export interface ThemeConfig {
 }
 
 export const DEFAULT_THEME: ThemeConfig = {
-  primaryHsl: "142 70% 38%",
-  primaryGlowHsl: "95 75% 60%",
-  accentHsl: "95 60% 92%",
-  backgroundHsl: "0 0% 100%",
-  foregroundHsl: "0 0% 8%",
-  fontFamily: "Rubik, system-ui, -apple-system, sans-serif",
+  primaryHsl: "358 76% 51%",      // Apple Red #E3242B
+  primaryGlowHsl: "33 100% 50%",  // Vibrant Orange #FF8C00
+  accentHsl: "202 65% 88%",       // Soft Sky Blue
+  backgroundHsl: "0 0% 100%",     // Pure White
+  foregroundHsl: "207 44% 28%",   // Deep Slate Blue (text)
+  fontFamily: "'Inter', 'Rubik', system-ui, -apple-system, sans-serif",
   cloudsEnabled: true,
   particlesEnabled: true,
-  skyVariant: "sunset",
+  skyVariant: "soft",
 };
 
 export function applyTheme(t: ThemeConfig) {
