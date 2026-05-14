@@ -15,11 +15,11 @@ export interface ThemeConfig {
 }
 
 export const DEFAULT_THEME: ThemeConfig = {
-  primaryHsl: "358 76% 51%",      // Apple Red #E3242B
-  primaryGlowHsl: "33 100% 50%",  // Vibrant Orange #FF8C00
+  primaryHsl: "6 63% 46%",        // Muted Apple Red #C0392B
+  primaryGlowHsl: "19 67% 55%",   // Warm Terracotta #D97742
   accentHsl: "202 65% 88%",       // Soft Sky Blue
-  backgroundHsl: "0 0% 100%",     // Pure White
-  foregroundHsl: "207 44% 28%",   // Deep Slate Blue (text)
+  backgroundHsl: "240 14% 99%",   // Off-white canvas
+  foregroundHsl: "210 29% 24%",   // Deep Slate Blue #2C3E50
   fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
   cloudsEnabled: true,
   particlesEnabled: true,
