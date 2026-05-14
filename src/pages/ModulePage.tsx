@@ -206,7 +206,7 @@ function Stage2({ moduleId, onNext, onBack }: any) {
       </div>
       <div className="text-xs text-muted-foreground mt-2">גלילה אוטומטית — העבירי את העכבר על הקובץ כדי להשהות</div>
       <div className="w-full flex justify-end mt-6">
-        <Button onClick={onNext} size="lg" className="rounded-full shadow-elegant animate-pulse-glow">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
+        <Button onClick={onNext} size="lg" className="rounded-full shadow-elegant animate-pulse-glow">Next <ChevronRight className="w-4 h-4 mr-1" /></Button>
       </div>
     </div>
   );
@@ -218,9 +218,10 @@ function Stage3({ moduleId, config, progress, onSelect, onCert, navigate }: any)
     { stage: 5, key: "stage5", label: config.stage5.buttonLabel, trans: config.stage5.translation },
     { stage: 6, key: "stage6", label: config.stage6.buttonLabel, trans: config.stage6.translation },
     { stage: 7, key: "stage7", label: config.stage7.buttonLabel, trans: config.stage7.translation },
-    { stage: 8, key: "stage8", label: "summary tips", trans: "סיכום הטיפים" },
   ];
-  const allDone = items.every((i) => progress[i.key]);
+  const summary = { stage: 8 as Stage, key: "stage8" as keyof ModuleProgress, label: "Summary of tips.", trans: "סיכום הטיפים" };
+  const allItems = [...items, summary];
+  const allDone = allItems.every((i) => progress[i.key]);
   const settings = loadSettings();
   const gamesEnabled = settings.modules[moduleId as ModuleId].games?.enabled !== false;
   return (
@@ -253,6 +254,18 @@ function Stage3({ moduleId, config, progress, onSelect, onCert, navigate }: any)
           );
         })}
       </div>
+      {/* Full-width Summary of tips button */}
+      <button
+        onClick={() => onSelect(summary.stage)}
+        className="group relative mt-4 w-full text-center p-6 rounded-xl border-2 border-primary/40 bg-gradient-to-r from-primary/5 via-card to-primary/5 hover:border-primary hover:shadow-elegant transition-all animate-pop-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-hidden"
+        title={summary.trans}
+      >
+        <div className="font-extrabold text-xl md:text-2xl text-foreground tracking-tight">{summary.label}</div>
+        <div className="text-xs text-muted-foreground mt-1">{summary.trans}</div>
+        {progress[summary.key] && (
+          <div className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-soft"><Check className="w-5 h-5" /></div>
+        )}
+      </button>
       {allDone && (
         <div className="text-center mt-8 animate-pop-in flex flex-wrap justify-center gap-3">
           <Button onClick={onCert} size="lg" className="rounded-full gap-2 shadow-elegant">
@@ -260,7 +273,7 @@ function Stage3({ moduleId, config, progress, onSelect, onCert, navigate }: any)
           </Button>
           {gamesEnabled && (
             <Button onClick={() => navigate(`/module/${moduleId}/games`)} size="lg" variant="secondary" className="rounded-full gap-2 shadow-elegant">
-              <Gamepad2 className="w-5 h-5" /> המשך תרגול - Practice
+              <Gamepad2 className="w-5 h-5" /> Practice — המשך תרגול
             </Button>
           )}
         </div>
@@ -334,7 +347,7 @@ function Stage4({ settings, config, onNext, onBack }: any) {
       </div>
       <div className="flex justify-between mt-8 gap-3 flex-wrap">
         <Button onClick={another} variant="outline" className="gap-2 rounded-full"><RefreshCw className="w-4 h-4" />דוגמה נוספת</Button>
-        <Button onClick={onNext} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
+        <Button onClick={onNext} className="rounded-full">Next <ChevronRight className="w-4 h-4 mr-1" /></Button>
       </div>
     </div>
   );
@@ -416,7 +429,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
   return (
     <div>
       <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <h2 className="text-xl md:text-2xl font-bold text-center flex-1 text-foreground" dir="rtl">סימון המספרים, התאריכים והשמות בטקסט (שמות, ימים, חודשים ומקומות מתחילים באותיות גדולות)</h2>
+        <h2 className="text-xl md:text-2xl font-bold text-center flex-1 text-foreground" dir="ltr">Highlight the dates, names and numbers in the text.</h2>
         <BackBtn onBack={onBack} />
       </div>
       <div className="bg-muted rounded-xl p-6 leading-loose text-lg no-copy" dir="ltr" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
@@ -472,7 +485,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
       )}
       {canFinish && (
         <div className="flex justify-end mt-6">
-          <Button onClick={() => { bigConfetti(); playWin(); onNext(); }} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button>
+          <Button onClick={() => { bigConfetti(); playWin(); onNext(); }} className="rounded-full">Next <ChevronRight className="w-4 h-4 mr-1" /></Button>
         </div>
       )}
     </div>
@@ -558,7 +571,7 @@ function StageQuiz({ settings, title, titleHe, body, questions, onNext, onBack, 
         <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
       )}
       {allCorrect && (
-        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
+        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">Next <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
       )}
     </div>
   );
@@ -644,7 +657,7 @@ function Stage7View({ settings, config, onNext, onBack }: any) {
         <div className="text-center mt-4"><span className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full font-bold shadow-glow animate-pop-in">{feedback}</span></div>
       )}
       {allCorrect && (
-        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
+        <div className="flex justify-end mt-6"><Button onClick={() => { playWin(); onNext(); }} className="rounded-full">Next <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
       )}
     </div>
   );
@@ -652,10 +665,10 @@ function Stage7View({ settings, config, onNext, onBack }: any) {
 
 function Stage8({ onNext, onBack }: any) {
   const tips = [
-    { he: "א) קראו את הכותרת וחשבו על מה הטקסט", en: "a) Read the title and think about what the text is about" },
-    { he: "ב) הדגשת שמות, תאריכים, מקומות ומספרים עוזרת בהמשך", en: "b) Highlighting names, dates, places and numbers helps later" },
-    { he: "ג) קריאת הבית הראשון והאחרון עוזרת להבין את רעיון הטקסט", en: "c) Reading the first and last stanzas helps understand the idea" },
-    { he: "ד) קראו את השאלות לפני קריאת הטקסט", en: "d) Read the questions before reading the text" },
+    { he: "קראו את הכותרת וחשבו על מה הטקסט", en: "Read the title and think about what the text is about." },
+    { he: "הדגישו שמות, תאריכים, מקומות ומספרים — זה יעזור בהמשך.", en: "Highlight names, dates, places and numbers — it helps later." },
+    { he: "קריאת הבית הראשון והאחרון עוזרת להבין את רעיון הטקסט.", en: "Read the first and last stanzas to understand the main idea." },
+    { he: "קראו את השאלות לפני קריאת הטקסט.", en: "Read the questions before reading the text." },
   ];
   return (
     <div>
@@ -694,7 +707,7 @@ function Stage8({ onNext, onBack }: any) {
           </li>
         ))}
       </ol>
-      <div className="flex justify-end mt-8"><Button onClick={onNext} className="rounded-full">הבא <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
+      <div className="flex justify-end mt-8"><Button onClick={onNext} className="rounded-full">Next <ChevronRight className="w-4 h-4 mr-1" /></Button></div>
     </div>
   );
 }
