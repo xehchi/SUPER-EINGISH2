@@ -4,37 +4,45 @@
 
 @layer base {
   :root {
+    /* Palette
+       White       #FFFFFF  → 0 0% 100%       (background)
+       Apple Red   #E3242B  → 358 76% 51%     (primary / CTA)
+       Orange      #FF8C00  → 33 100% 50%     (secondary accent / hover)
+       Sky Blue    #A0D2EB  → 202 65% 77%     (section backgrounds)
+       Slate Blue  #4682B4  → 207 44% 49%     (text & headings)
+       Yellow      #F4D03F  → 48 89% 60%      (badges / icons)
+    */
     --background: 0 0% 100%;
-    --foreground: 0 0% 8%;
+    --foreground: 207 44% 28%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
+    --card-foreground: 207 44% 28%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
-    --primary: 142 70% 38%;
+    --popover-foreground: 207 44% 28%;
+    --primary: 358 76% 51%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 95 75% 60%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 12%;
-    --muted: 0 0% 95%;
-    --muted-foreground: 0 0% 35%;
-    --accent: 95 60% 92%;
-    --accent-foreground: 142 70% 22%;
-    --destructive: 0 84% 60%;
+    --primary-glow: 33 100% 50%;
+    --secondary: 202 65% 95%;
+    --secondary-foreground: 207 44% 28%;
+    --muted: 202 40% 96%;
+    --muted-foreground: 207 30% 45%;
+    --accent: 202 65% 88%;
+    --accent-foreground: 207 44% 28%;
+    --destructive: 358 76% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 142 70% 38%;
-    --radius: 0.875rem;
+    --border: 202 50% 88%;
+    --input: 202 50% 88%;
+    --ring: 358 76% 51%;
+    --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(142 70% 38%), hsl(95 75% 55%));
-    --gradient-soft: linear-gradient(180deg, hsl(95 60% 97%), hsl(0 0% 100%));
-    --gradient-hero: linear-gradient(135deg, hsl(142 70% 45%) 0%, hsl(95 70% 55%) 100%);
-    --gradient-sky: linear-gradient(180deg, #87ceeb 0%, #b3e5fc 50%, #e0f7fa 100%);
-    --gradient-sunset: linear-gradient(180deg, hsl(218 80% 65%) 0%, hsl(28 90% 75%) 45%, hsl(340 85% 80%) 75%, hsl(40 95% 80%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(358 76% 51%), hsl(33 100% 50%));
+    --gradient-soft: linear-gradient(180deg, hsl(202 65% 97%), hsl(0 0% 100%));
+    --gradient-hero: linear-gradient(135deg, hsl(358 76% 51%) 0%, hsl(33 100% 55%) 100%);
+    --gradient-sky: linear-gradient(180deg, #A0D2EB 0%, #c7e3f2 50%, #ffffff 100%);
+    --gradient-sunset: linear-gradient(180deg, hsl(202 65% 77%) 0%, hsl(33 100% 70%) 50%, hsl(48 89% 70%) 100%);
 
-    --shadow-soft: 0 4px 20px -4px hsl(142 70% 38% / 0.18);
-    --shadow-elegant: 0 20px 50px -20px hsl(142 70% 38% / 0.4);
-    --shadow-glow: 0 0 40px hsl(95 75% 60% / 0.5);
+    --shadow-soft: 0 4px 16px -4px hsl(207 44% 49% / 0.12);
+    --shadow-elegant: 0 20px 50px -20px hsl(358 76% 51% / 0.30);
+    --shadow-glow: 0 0 40px hsl(33 100% 55% / 0.45);
 
     --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   }
