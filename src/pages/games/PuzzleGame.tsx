@@ -87,8 +87,8 @@ export default function PuzzleGame() {
       <Header />
       <main id="main" className="container mx-auto px-4 py-8 flex-1">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-extrabold text-foreground">Puzzle Challenge</h1>
-          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
+          <h1 className="text-3xl font-extrabold text-foreground">Changing pronouns and tenses</h1>
+          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="gap-1"><ArrowRight className="w-4 h-4" />Back</Button>
         </div>
 
         {!over ? (
@@ -116,7 +116,7 @@ export default function PuzzleGame() {
             </div>
 
             <div>
-              <div className="text-sm text-muted-foreground mb-2 text-center">{revealed} / {TOTAL_PIECES} חלקים נחשפו</div>
+              <div className="text-sm text-muted-foreground mb-2 text-center">{revealed} / {TOTAL_PIECES} pieces revealed</div>
               <PuzzleBoard imgUrl={imgUrl} revealed={revealed} />
             </div>
           </div>
