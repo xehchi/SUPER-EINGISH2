@@ -20,7 +20,7 @@ export const DEFAULT_THEME: ThemeConfig = {
   accentHsl: "202 65% 88%",       // Soft Sky Blue
   backgroundHsl: "0 0% 100%",     // Pure White
   foregroundHsl: "207 44% 28%",   // Deep Slate Blue (text)
-  fontFamily: "'Inter', 'Rubik', system-ui, -apple-system, sans-serif",
+  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
   cloudsEnabled: true,
   particlesEnabled: true,
   skyVariant: "soft",
