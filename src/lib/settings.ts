@@ -86,22 +86,22 @@ export interface AppSettings {
 
 const defaultModule = (id: ModuleId): ModuleConfig => ({
   id, enabled: true,
-  openingText: "האם אתם מוכנים?",
-  openingButtonText: "כן, אני מוכן!",
-  indexTitle: "some basic tips for doing an unseen",
-  stage4: { buttonLabel: "title and ideas", translation: "כותרת ורעיונות" },
+  openingText: "Are you ready?",
+  openingButtonText: "Yes, I am!",
+  indexTitle: "Some basic tips for doing an unseen",
+  stage4: { buttonLabel: "Title and ideas", translation: "כותרת ורעיונות" },
   stage5: {
-    buttonLabel: "Dates, Names And Numbers",
+    buttonLabel: "Dates, names and numbers",
     translation: "תאריכים, שמות ומספרים",
-    bodyText: "Two years ago, on the 3rd of August, 2024, Professor David Clark from Oxford decided to do a similar research on high school students. Fifty high school students from London and Manchester took part in the study. For 6 months, they spent about 20 minutes a day on creative thinking exercises. The results were published on January 15th, 2025 in the Journal of Education. Sarah Cohen, a student from Liverpool, said the program changed her life.",
-    wordsToHighlight: ["Two", "years", "3rd", "August", "2024", "David Clark", "Oxford", "Fifty", "London", "Manchester", "6", "months", "20", "minutes", "January", "15th", "2025", "Sarah Cohen", "Liverpool"],
+    bodyText: "Two years ago, on the 3rd of August, 2024, he decided to do similar research on high school students to find out if they could also benefit from writing a diary. Fifty high school students volunteered for the research project. For 6 months, they spent about 20 minutes every evening writing down their thoughts and feelings. David Clark was one of the volunteers. Although he wasn't enthusiastic about writing a diary he participated in the project because his friends did",
+    wordsToHighlight: ["Two", "3rd of August", "2024", "Fifty", "6", "20", "David Clark"],
     openQuestion: {
       enabled: true,
       type: "open",
-      question: "How many students took part in the study?",
-      acceptableAnswers: ["fifty", "50", "fifty students", "50 students"],
-      options: ["20", "Fifty", "Six", "One hundred"],
-      correctIndex: 1,
+      question: "How much time did the students spend every evening writing a diary?",
+      acceptableAnswers: ["20 minutes", "twenty minutes", "about 20 minutes", "20 min"],
+      options: ["20 minutes", "6 months", "Fifty minutes", "2 years"],
+      correctIndex: 0,
     },
   },
   stage6: {
@@ -219,22 +219,16 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 Welcome to **Super English**!
 
-This platform was built to help **girls and women** prepare for the English Bagrut exam in a fun, interactive and effective way.
+The platform was built to help students prepare for the English Bagrut…
 
 - Interactive practice
 - Immediate feedback
-- Fully offline
-
-> *For girls and women only.*
-
----
-
-**Are you ready?**
-
-**Yes, I am!**`,
+- Self-paced learning`,
   recommendations: [
-    { id: "1", name: "ד\"ר שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
+    { id: "1", name: "ר. שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
     { id: "2", name: "שרה קיסנר", role: "רכזת פרויקטים לקידום יזמות בהוראה", text: "תרגול אינטראקטיבי, משוב מיידי ועיצוב מזמין — מומלץ מאוד." },
+    { id: "3", name: "רות נאור", role: "מורה לאנגלית כיתה י\"א", text: "פלטפורמה מצוינת — התלמידים שלי נהנים ומתקדמים בקצב שלהם." },
+    { id: "4", name: "שירה כהן", role: "תלמידת י\"ב", text: "התרגולים מאוד עוזרים לי להתכונן לבגרות. ממליצה בחום!" },
   ],
   modules: { A: defaultModule("A"), C: defaultModule("C"), E: defaultModule("E"), G: defaultModule("G") },
   defaultSentences: [
@@ -244,7 +238,7 @@ This platform was built to help **girls and women** prepare for the English Bagr
     "Recycling helps protect our planet.",
     "Healthy food gives us energy.",
   ],
-  defaultCompliments: ["מצוין! 🌟", "כל הכבוד!", "אתה אלוף!", "עבודה נהדרת!", "מדהים, המשך כך!", "פנטסטי!", "אחלה תשובה!"],
+  defaultCompliments: ["Great!", "Awesome!", "Very good!", "Excellent!", "Fantastic!", "Well done!", "Amazing!"],
   soundsEnabled: true,
   theme: DEFAULT_THEME,
   homeTitle: "Welcome to Super English",
