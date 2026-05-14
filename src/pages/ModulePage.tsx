@@ -317,7 +317,7 @@ function Stage4({ settings, config, onNext, onBack }: any) {
     if (celebrated[idx]) return;
     if (ideas[idx].trim().length >= 2) {
       const next = [...celebrated]; next[idx] = true; setCelebrated(next);
-      setFeedback(pickRandom(compliments, "מצוין!")); fireConfetti(); playCorrect();
+      setFeedback(pickRandom(compliments, "Excellent!")); fireConfetti(); playCorrect();
       setTimeout(() => setFeedback(""), 1800);
     }
   };
@@ -404,7 +404,7 @@ function Stage5({ settings, config, onNext, onBack }: any) {
     if (!tk.key) return;
     if (tk.isTarget && !highlighted.has(tk.key)) {
       const next = new Set(highlighted); next.add(tk.key); setHighlighted(next);
-      setFeedback(pickRandom(compliments, "מצוין!")); fireConfetti(); playCorrect();
+      setFeedback(pickRandom(compliments, "Excellent!")); fireConfetti(); playCorrect();
       setTimeout(() => setFeedback(""), 1500);
     } else if (!tk.isTarget) playWrong();
   };
@@ -414,13 +414,13 @@ function Stage5({ settings, config, onNext, onBack }: any) {
     setOpenTried(true);
     if (oq.type === "open") {
       const ok = isAnswerCloseEnough(openAnswer, oq.acceptableAnswers || []);
-      if (ok) { setOpenOk(true); fireConfetti(); playCorrect(); setFeedback(pickRandom(compliments, "מצוין!")); setTimeout(() => setFeedback(""), 1600); }
+      if (ok) { setOpenOk(true); fireConfetti(); playCorrect(); setFeedback(pickRandom(compliments, "Excellent!")); setTimeout(() => setFeedback(""), 1600); }
       else { playWrong(); }
     }
   };
   const pickMcq = (idx: number) => {
     setOpenTried(true);
-    if (idx === oq.correctIndex) { setOpenOk(true); fireConfetti(); playCorrect(); setFeedback(pickRandom(compliments, "מצוין!")); setTimeout(() => setFeedback(""), 1600); }
+    if (idx === oq.correctIndex) { setOpenOk(true); fireConfetti(); playCorrect(); setFeedback(pickRandom(compliments, "Excellent!")); setTimeout(() => setFeedback(""), 1600); }
     else playWrong();
   };
 
@@ -515,7 +515,7 @@ function StageQuiz({ settings, title, titleHe, body, questions, onNext, onBack, 
     if (answers[qi] === questions[qi].correctIndex) return;
     setAnswers({ ...answers, [qi]: oi });
     if (oi === questions[qi].correctIndex) {
-      setFeedback(pickRandom(compliments, "מצוין!")); fireConfetti(); playCorrect();
+      setFeedback(pickRandom(compliments, "Excellent!")); fireConfetti(); playCorrect();
       setTimeout(() => setFeedback(""), 1500);
     } else playWrong();
   };

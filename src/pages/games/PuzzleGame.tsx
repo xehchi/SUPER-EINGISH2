@@ -63,7 +63,7 @@ export default function PuzzleGame() {
       const award = piecesPerPuzzle[idx];
       const next = Math.min(TOTAL_PIECES, revealed + award);
       setRevealed(next);
-      setFeedback({ ok: true, text: pickRandom(settings.defaultCompliments, "מצוין!") });
+      setFeedback({ ok: true, text: pickRandom(settings.defaultCompliments, "Excellent!") });
       setTimeout(() => {
         setFeedback(null);
         if (idx + 1 >= puzzles.length || next >= TOTAL_PIECES) {
