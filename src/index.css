@@ -52,8 +52,9 @@
   * { @apply border-border; }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Rubik', system-ui, -apple-system, sans-serif;
   }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Inter', 'Rubik', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
   *:focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
