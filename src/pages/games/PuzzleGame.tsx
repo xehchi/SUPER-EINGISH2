@@ -124,13 +124,13 @@ export default function PuzzleGame() {
           <div className="text-center py-10 animate-pop-in">
             <Trophy className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
             <h2 className="text-4xl font-extrabold mb-2">Puzzle Complete!</h2>
-            <p className="text-muted-foreground mb-6">השלמת את הפאזל בהצלחה — הנה התמונה המלאה</p>
+            <p className="text-muted-foreground mb-6">You completed the puzzle — here's the full image.</p>
             <div className="max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-elegant border-4 border-primary animate-reveal-zoom">
               <img src={imgUrl} alt="Reward" className="w-full h-auto block" />
             </div>
             <div className="flex gap-3 justify-center flex-wrap mt-6">
-              <Button onClick={restart} className="rounded-full">שחק שוב</Button>
-              <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">חזרה למשחקים</Button>
+              <Button onClick={restart} className="rounded-full">Play again</Button>
+              <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">Back to Practice</Button>
             </div>
           </div>
         )}
