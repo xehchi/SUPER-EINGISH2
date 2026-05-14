@@ -98,11 +98,38 @@ function BackBtn({ onBack }: { onBack: () => void }) {
 
 function Stage1({ config, onNext }: any) {
   return (
-    <div className="flex items-center justify-between gap-6 py-12 flex-wrap">
-      <h2 className="text-2xl md:text-4xl font-extrabold animate-float text-foreground flex-1">{config.openingText}</h2>
-      <Button onClick={onNext} size="lg" className="text-lg px-10 py-6 rounded-full shadow-elegant animate-pulse-glow">
-        {config.openingButtonText}
+    <div className="relative flex flex-col items-center justify-center text-center gap-8 py-20 min-h-[50vh]">
+      {/* Subtle decorative notebook + pen icon (mature, not childish) */}
+      <div aria-hidden className="relative mb-2 animate-slide-up">
+        <svg width="92" height="92" viewBox="0 0 92 92" fill="none" className="opacity-90">
+          <rect x="14" y="12" width="56" height="68" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="2" />
+          <line x1="22" y1="28" x2="58" y2="28" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="22" y1="38" x2="62" y2="38" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="22" y1="48" x2="50" y2="48" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" />
+          <g className="animate-float" style={{ transformOrigin: "60px 60px" }}>
+            <rect x="56" y="40" width="6" height="38" rx="2" transform="rotate(35 56 40)" fill="hsl(var(--primary))" />
+            <polygon points="78,72 84,76 80,82" fill="hsl(var(--foreground))" />
+          </g>
+        </svg>
+      </div>
+
+      <h2 className="text-3xl md:text-5xl font-extrabold text-foreground tracking-tight animate-slide-up">
+        Are you ready?
+      </h2>
+
+      <Button
+        onClick={onNext}
+        size="lg"
+        className="rounded-xl text-base px-10 py-6 shadow-soft hover:shadow-elegant transition-all"
+      >
+        Yes, I am
       </Button>
+
+      {/* Minimalist floating bubbles on sides */}
+      <div aria-hidden className="absolute left-6 top-1/3 w-3 h-3 rounded-full bg-primary/40 animate-float" />
+      <div aria-hidden className="absolute right-10 top-1/4 w-2 h-2 rounded-full bg-primary/30 animate-float-slow" />
+      <div aria-hidden className="absolute left-12 bottom-10 w-2 h-2 rounded-full bg-muted-foreground/30 animate-float-slow" />
+      <div aria-hidden className="absolute right-6 bottom-16 w-3 h-3 rounded-full bg-primary/20 animate-float" />
     </div>
   );
 }
