@@ -86,22 +86,22 @@ export interface AppSettings {
 
 const defaultModule = (id: ModuleId): ModuleConfig => ({
   id, enabled: true,
-  openingText: "האם אתם מוכנים?",
-  openingButtonText: "כן, אני מוכן!",
-  indexTitle: "some basic tips for doing an unseen",
-  stage4: { buttonLabel: "title and ideas", translation: "כותרת ורעיונות" },
+  openingText: "Are you ready?",
+  openingButtonText: "Yes, I am!",
+  indexTitle: "Some basic tips for doing an unseen",
+  stage4: { buttonLabel: "Title and ideas", translation: "כותרת ורעיונות" },
   stage5: {
-    buttonLabel: "Dates, Names And Numbers",
+    buttonLabel: "Dates, names and numbers",
     translation: "תאריכים, שמות ומספרים",
-    bodyText: "Two years ago, on the 3rd of August, 2024, Professor David Clark from Oxford decided to do a similar research on high school students. Fifty high school students from London and Manchester took part in the study. For 6 months, they spent about 20 minutes a day on creative thinking exercises. The results were published on January 15th, 2025 in the Journal of Education. Sarah Cohen, a student from Liverpool, said the program changed her life.",
-    wordsToHighlight: ["Two", "years", "3rd", "August", "2024", "David Clark", "Oxford", "Fifty", "London", "Manchester", "6", "months", "20", "minutes", "January", "15th", "2025", "Sarah Cohen", "Liverpool"],
+    bodyText: "Two years ago, on the 3rd of August, 2024, he decided to do similar research on high school students to find out if they could also benefit from writing a diary. Fifty high school students volunteered for the research project. For 6 months, they spent about 20 minutes every evening writing down their thoughts and feelings. David Clark was one of the volunteers. Although he wasn't enthusiastic about writing a diary he participated in the project because his friends did",
+    wordsToHighlight: ["Two", "3rd of August", "2024", "Fifty", "6", "20", "David Clark"],
     openQuestion: {
       enabled: true,
       type: "open",
-      question: "How many students took part in the study?",
-      acceptableAnswers: ["fifty", "50", "fifty students", "50 students"],
-      options: ["20", "Fifty", "Six", "One hundred"],
-      correctIndex: 1,
+      question: "How much time did the students spend every evening writing a diary?",
+      acceptableAnswers: ["20 minutes", "twenty minutes", "about 20 minutes", "20 min"],
+      options: ["20 minutes", "6 months", "Fifty minutes", "2 years"],
+      correctIndex: 0,
     },
   },
   stage6: {
@@ -173,39 +173,27 @@ const defaultModule = (id: ModuleId): ModuleConfig => ({
     puzzles: [
       {
         id: "p1",
-        body: "In her second study, Dr. Berger found that people who daydream find more creative solutions to problems. As a result, several companies decided to give their employees a break from work during the day.",
-        question: "Daydreaming helps the brain think of new ideas, therefore, _______",
-        acceptableAnswers: ["companies decided to give their employees a break", "give employees a break", "break from work"],
-      },
-    ],
-    swipeParagraphs: [
-      {
-        id: "s1",
-        body: "In her second study, Dr. Berger found that people who daydream find more creative solutions to problems. As a result, several companies decided to give their employees a break from work during the day, so that they could think more freely.",
-        connectors: ["As a result", "so that"],
-        question: "Why did several companies give their employees a break?",
-        acceptableAnswers: ["so that they could think more freely", "to think freely", "to daydream", "creative solutions"],
+        body: "In her second study, Dr. Berger found that people who daydream find more creative solutions to problems. She believes that daydreaming allows the brain to make new associations between ideas. As a result of these studies, several companies decided to give their employees a break from work during the day to let them daydream. These companies reported that some of their best-selling products were the result of ideas that employees had during that time.",
+        question: "Complete the sentence: Daydreaming helps the brain think of new ideas, therefore, ___________________________________________________",
+        acceptableAnswers: ["companies decided to give their employees a break", "give their employees a break", "break from work", "give employees a break"],
       },
       {
-        id: "s2",
-        body: "In Copenhagen, the city built additional lanes for cyclists because traffic was dangerous. In New York, however, planners separated cyclists from pedestrians in order to reduce accidents.",
-        connectors: ["because", "however", "in order to"],
-        question: "Why were lanes built in Copenhagen?",
-        acceptableAnswers: ["because traffic was dangerous", "traffic was dangerous", "dangerous traffic"],
+        id: "p2",
+        body: "In one New York neighborhood, a group of cyclists who are worried about this dangerous behavior helps the police to enforce the law. They report cyclists who do not obey traffic rules. In Copenhagen, the mayor has used a friendlier method: cyclists who obey the law and respect others are rewarded with a box of chocolates. Although these attempts are sometimes successful, more serious efforts should be made in order to solve the problems and let everyone enjoy the benefits of cycling.",
+        question: "Why do some cyclists get a reward from the mayor of Copenhagen?",
+        acceptableAnswers: ["they obey the law and respect others", "obey the law", "respect others", "they obey the law"],
       },
       {
-        id: "s3",
-        body: "Jeff Sloan says that the cell phone has become a personal spy. Although users do not realize it, sensitive information is tracked. Therefore, advertising companies must first get people's permission.",
-        connectors: ["Although", "Therefore"],
-        question: "What must advertising companies do before tracking people?",
-        acceptableAnswers: ["get people's permission", "get permission", "ask for permission"],
+        id: "p3",
+        body: "The fact that cell phone users can be tracked worries many people. They claim that cell phone companies don't do enough to protect people's privacy. Jeff Sloan, who works for an organization called \"Protection of Privacy\", says that the cell phone has become a personal spy. \"Cell phone users don't realize that sensitive information like bank accounts and health information can also be tracked,\" he explains. \"I agree that tracking has advantages in certain situations like car accidents and other emergencies. I also know that some people want to receive advertisements that are relevant to them. However, advertising companies and other interested companies must first get people's permission to use their cell phone information,\" says Sloan.",
+        question: "COMPLETE THE SENTENCE: According to Sloan, before advertising companies start to track people, they should ________________",
+        acceptableAnswers: ["get people's permission", "get permission to use their cell phone information", "ask for permission", "get permission"],
       },
       {
-        id: "s4",
-        body: "Jenny went to the library every afternoon so that she could finish her project on time. Despite the noise outside, she managed to concentrate, but she still needed help from the librarian.",
-        connectors: ["so that", "Despite", "but"],
-        question: "Why did Jenny go to the library every afternoon?",
-        acceptableAnswers: ["so that she could finish her project", "to finish her project", "finish her project on time"],
+        id: "p4",
+        body: "The library that Jenny went to does not have any books. Instead, it has things that you don't expect to find in a library — for example, suitcases, toys and kitchen equipment. People pay a fee to become members of the library. Then they can borrow any item from the library and keep it for two weeks and she went there to borrow the things that she needed.",
+        question: "Toys are an example of _____________________________",
+        acceptableAnswers: ["the things that she needed", "things that she needed", "things to borrow from the library", "things you don't expect to find in a library"],
       },
     ],
   },
@@ -219,22 +207,16 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 Welcome to **Super English**!
 
-This platform was built to help **girls and women** prepare for the English Bagrut exam in a fun, interactive and effective way.
+The platform was built to help students prepare for the English Bagrut…
 
 - Interactive practice
 - Immediate feedback
-- Fully offline
-
-> *For girls and women only.*
-
----
-
-**Are you ready?**
-
-**Yes, I am!**`,
+- Self-paced learning`,
   recommendations: [
-    { id: "1", name: "ד\"ר שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
+    { id: "1", name: "ר. שפירא", role: "מנטורית", text: "כלי נפלא לתלמידות! עוזר מאוד בהכנה לבגרות באנגלית." },
     { id: "2", name: "שרה קיסנר", role: "רכזת פרויקטים לקידום יזמות בהוראה", text: "תרגול אינטראקטיבי, משוב מיידי ועיצוב מזמין — מומלץ מאוד." },
+    { id: "3", name: "רות נאור", role: "מורה לאנגלית כיתה י\"א", text: "פלטפורמה מצוינת — התלמידים שלי נהנים ומתקדמים בקצב שלהם." },
+    { id: "4", name: "שירה כהן", role: "תלמידת י\"ב", text: "התרגולים מאוד עוזרים לי להתכונן לבגרות. ממליצה בחום!" },
   ],
   modules: { A: defaultModule("A"), C: defaultModule("C"), E: defaultModule("E"), G: defaultModule("G") },
   defaultSentences: [
@@ -244,7 +226,7 @@ This platform was built to help **girls and women** prepare for the English Bagr
     "Recycling helps protect our planet.",
     "Healthy food gives us energy.",
   ],
-  defaultCompliments: ["מצוין! 🌟", "כל הכבוד!", "אתה אלוף!", "עבודה נהדרת!", "מדהים, המשך כך!", "פנטסטי!", "אחלה תשובה!"],
+  defaultCompliments: ["Great!", "Awesome!", "Very good!", "Excellent!", "Fantastic!", "Well done!", "Amazing!"],
   soundsEnabled: true,
   theme: DEFAULT_THEME,
   homeTitle: "Welcome to Super English",

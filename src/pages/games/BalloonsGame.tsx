@@ -196,7 +196,7 @@ export default function BalloonsGame() {
           </div>
           <div className="bg-white/85 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">⏱ {timeLeft}s</div>
           <div className="bg-white/85 backdrop-blur rounded-full px-4 py-2 shadow-soft font-bold">Score: {score} / {targetScore}</div>
-          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="bg-white/85 gap-1"><ArrowRight className="w-4 h-4" />חזרה</Button>
+          <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" size="sm" className="bg-white/85 gap-1"><ArrowRight className="w-4 h-4" />Back</Button>
         </div>
 
         {/* Basket with current English word */}
@@ -250,11 +250,11 @@ export default function BalloonsGame() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur flex items-center justify-center z-30">
             <div className="bg-card rounded-3xl p-10 text-center shadow-elegant max-w-md mx-4 animate-pop-in">
               {over === "win" ? <Trophy className="w-16 h-16 text-yellow-500 mx-auto mb-4" /> : <Heart className="w-16 h-16 text-red-500 mx-auto mb-4" />}
-              <h2 className="text-3xl font-extrabold mb-2">{over === "win" ? "ניצחת! 🎉" : "ניסיון נוסף?"}</h2>
+              <h2 className="text-3xl font-extrabold mb-2">{over === "win" ? "You won! 🎉" : "Try again?"}</h2>
               <p className="text-muted-foreground mb-6">Score: {score}</p>
               <div className="flex gap-3 justify-center flex-wrap">
-                <Button onClick={restart} className="rounded-full">שחק שוב</Button>
-                <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">חזרה למשחקים</Button>
+                <Button onClick={restart} className="rounded-full">Play again</Button>
+                <Button onClick={() => navigate(`/module/${moduleId}/games`)} variant="outline" className="rounded-full">Back to Practice</Button>
               </div>
             </div>
           </div>
