@@ -248,7 +248,7 @@ This platform was built to help **girls and women** prepare for the English Bagr
   soundsEnabled: true,
   theme: DEFAULT_THEME,
   homeTitle: "Welcome to Super English",
-  homeSubtitle: "תרגול חכם, משוב מיידי ולמידה עצמית — הכל במקום אחד, גם כשאין אינטרנט.",
+  homeSubtitle: "תרגול חכם, משוב מיידי ולמידה עצמית — הכל במקום אחד.",
   games: {
     enabled: true,
     livesStart: 3,
