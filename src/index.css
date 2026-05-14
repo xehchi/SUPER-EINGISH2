@@ -123,16 +123,16 @@
   100%{transform:scale(1);opacity:1}
 }
 
-.animate-float { animation: float 3s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
-.animate-pop-in { animation: pop-in .5s var(--transition-smooth); }
-.animate-slide-up { animation: slide-up .6s var(--transition-smooth); }
-.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-pop-in { animation: pop-in .9s var(--transition-smooth); }
+.animate-slide-up { animation: slide-up 1s var(--transition-smooth); }
+.animate-pulse-glow { animation: pulse-glow 3.5s ease-in-out infinite; }
 .animate-shake { animation: shake .35s ease-in-out; }
-.animate-balloon-bob { animation: balloon-bob 4s ease-in-out infinite; }
-.animate-spin-slow { animation: spin-slow 8s linear infinite; }
-.animate-wobble { animation: wobble 3s ease-in-out infinite; }
-.animate-reveal-zoom { animation: reveal-zoom .8s var(--transition-smooth) both; }
+.animate-balloon-bob { animation: balloon-bob 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+.animate-wobble { animation: wobble 5s ease-in-out infinite; }
+.animate-reveal-zoom { animation: reveal-zoom 1.2s var(--transition-smooth) both; }
 
 /* Print: A4 portrait for the certificate window/iframe */
 @media print {
