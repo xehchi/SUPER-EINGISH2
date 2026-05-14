@@ -15,14 +15,14 @@ export interface ThemeConfig {
 }
 
 export const DEFAULT_THEME: ThemeConfig = {
-  primaryHsl: "6 63% 46%",        // Muted Apple Red #C0392B
-  primaryGlowHsl: "19 67% 55%",   // Warm Terracotta #D97742
-  accentHsl: "202 65% 88%",       // Soft Sky Blue
-  backgroundHsl: "240 14% 99%",   // Off-white canvas
-  foregroundHsl: "210 29% 24%",   // Deep Slate Blue #2C3E50
+  primaryHsl: "88 45% 48%",       // Apple Green
+  primaryGlowHsl: "88 55% 62%",   // Lighter green
+  accentHsl: "88 35% 92%",        // Pale green tint
+  backgroundHsl: "0 0% 100%",     // White
+  foregroundHsl: "0 0% 6%",       // Near-black
   fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-  cloudsEnabled: true,
-  particlesEnabled: true,
+  cloudsEnabled: false,
+  particlesEnabled: false,
   skyVariant: "soft",
 };
 
